@@ -661,17 +661,17 @@ function openPrint(ui,blank,{template,title,location,total,square}){
   function drawCard(){
    const w=card.width,h=card.height,b=card.getContext('2d');
    b.fillStyle='#f8f6ed';b.fillRect(0,0,w,h);b.drawImage(blank,frame,frame);
-   b.fillStyle='#142f35';b.textAlign='left';b.textBaseline='middle';
+   b.fillStyle='#19344c';b.textAlign='left';b.textBaseline='middle';
    const caption=input.value.trim();
    let sz=67;
-   const font=()=>`600 ${sz}px "Songti SC","STSong","Noto Serif CJK SC",Georgia,serif`;
+   const font=()=>`600 ${sz}px "Jakarta","Atlas SC","PingFang SC",sans-serif`;
    b.font=font();
    while(b.measureText(caption).width>w-605&&sz>28){sz-=1;b.font=font()}
    b.fillText(caption,frame+13,h-106,w-605);
-   b.textAlign='right';b.fillStyle='#1a3d43';b.font='italic 500 51px Georgia,serif';
+   b.textAlign='right';b.fillStyle='#1c364e';b.font='620 50px "Jakarta","Atlas SC",sans-serif';
    b.fillText(date,w-frame-14,h-127);
-   b.font='500 24px -apple-system,system-ui,sans-serif';b.fillStyle='#536967';
-   b.fillText('P E N G U I N   A T L A S   ·   A I',w-frame-14,h-68);
+   b.font='500 24px -apple-system,system-ui,sans-serif';b.fillStyle='#536678';
+   b.fillText(template==='cover'?'P E N G U I N   A T L A S   ·   3 D':'P E N G U I N   A T L A S   ·   A I',w-frame-14,h-68);
    return card;
   }
   function show(){

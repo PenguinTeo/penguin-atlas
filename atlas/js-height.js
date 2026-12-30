@@ -18,8 +18,9 @@ const widthInCm=b=>{
 const orbitWidth=b=>cm(b)*Math.max(bounds[b.slug][6],widthInCm(b)/cm(b));
 const order=(a,b)=>cm(b)-cm(a)||a.idx-b.idx;
 const fmt=v=>Number(v.toFixed(5));
-function cutout(b,asset,esc,name,loading='eager'){
- const [w,h,top,base,cx]=bounds[b.slug],n=base-top,path='reunion/'+b.slug+'.webp';
+function art(b,asset,esc,name,loading){return cutout(b,asset,esc,name,loading,true)}
+function cutout(b,asset,esc,name,loading='eager',drawing=false){
+ const [w,h,top,base,cx]=drawing?bounds[b.slug][10]||bounds[b.slug]:bounds[b.slug],n=base-top,path=(drawing?'reunion/':'plates/')+b.slug+'.webp';
  const pos='--crop-h:'+fmt(100*h/n)+'%;--crop-b:'+fmt(100*(base-h)/n)+'%;--crop-x:'+fmt(-100*cx/w)+'%';
  return '<img class="booth-bird" draggable="false" data-file="'+path+'" src="'+asset(path)+'" loading="'+loading+'" alt="'+esc(name)+'" width="'+w+'" height="'+h+'" style="'+pos+'">'
 }
@@ -190,7 +191,7 @@ function mount(o){
  render();
  return {update,dispose(){cancelAnimationFrame(raf);observer.disconnect();shell.removeEventListener('scroll',arrows);items.forEach(el=>el.disposePose?.())}}
 }
-// The poster uses the originals from the booth and their measured alpha bounds.
+// The poster uses the rendered plates and their measured alpha bounds.
 // It never depends on viewport, screen density, zoom, or the current 3D view.
 async function poster(asset,en=false){
  const all=window.Atlas.species.slice().sort(order);
@@ -198,15 +199,15 @@ async function poster(asset,en=false){
  const load=async path=>{
   const im=new Image();im.src=asset(path);await im.decode();return im
  };
- const [logo,...portraits]=await Promise.all([load('icons/penguin.png'),...all.map(b=>load('reunion/'+b.slug+'.webp'))]);
+ const [logo,...portraits]=await Promise.all([load('icons/penguin.png'),...all.map(b=>load('plates/'+b.slug+'.webp'))]);
  await document.fonts.ready;
  const canvas=document.createElement('canvas');
  const unit=3.14,W=1920,H=1080;
  canvas.width=W*2;canvas.height=H*2;
  const g=canvas.getContext('2d',{alpha:false});
  g.scale(2,2);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
- const sans='"PingFang SC", "Microsoft YaHei", system-ui, sans-serif',serif='Georgia, "Times New Roman", serif';
- const ink='#f8f9f0',gold='#ffdb9a',aqua='#baeceb',muted='#b3cdd1';
+ const sans='"Jakarta","Atlas SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif',serif='"Jakarta","Atlas SC",sans-serif';
+ const ink='#12294a',gold='#914a22',aqua='#2b5376',muted='#455f80';
  function type(value,x,y,size,color,align='left',weight='400',face=sans,maxW=1850){
   g.fillStyle=color;g.font=weight+' '+size+'px '+face;g.textAlign=align;
   g.fillText(value,x,y,maxW)
@@ -216,14 +217,15 @@ async function poster(asset,en=false){
   g.strokeStyle=color;g.lineWidth=width;g.setLineDash(dash);g.stroke();g.restore()
  }
  const bg=g.createLinearGradient(0,0,0,H);
- bg.addColorStop(0,'#061b22');bg.addColorStop(.45,'#0d2e37');bg.addColorStop(1,'#061c25');
+ bg.addColorStop(0,'#faf9f3');bg.addColorStop(.45,'#e8f1f7');bg.addColorStop(1,'#fbfaf7');
  g.fillStyle=bg;g.fillRect(0,0,W,H);
- g.drawImage(logo,61,25,66,66);
+ g.beginPath();g.arc(95,56,34,0,Math.PI*2);g.fillStyle='#234460';g.fill();
+ g.drawImage(logo,70,30,50,50);
  type(choice('世界企鹅身高图鉴','Penguin heights of the world'),149,68,38,ink,'left','600');
  type(choice('P E N G U I N   A T L A S','F I E L D   P L A T E'),en?710:487,66,15,aqua,'left','500');
  type(choice('6 属   /   19 种','6 genera   /   19 species'),1857,49,21,gold,'right','500');
  type(choice('成鸟参考身高   ·   单位 cm','Adult reference heights in cm'),1857,81,17,muted,'right');
- line(64,110,1856,110,'#78a9af73');
+ line(64,110,1856,110,'#81a8d768');
  function row(start,n,baseY){
   const list=all.slice(start,start+n);
   const left=111,end=W-60;
@@ -236,17 +238,17 @@ async function poster(asset,en=false){
   const gap=(end-left-w.reduce((a,b)=>a+b,0))/n;
   const topLine=baseY-Math.floor(cm(list[0])/30)*30*unit;
   const haze=g.createLinearGradient(0,topLine-40,0,baseY+65);
-  haze.addColorStop(0,'#31728300');haze.addColorStop(.8,'#40889436');
-  haze.addColorStop(.85,'#72b8bd35');haze.addColorStop(1,'#42809100');
+  haze.addColorStop(0,'#c7e2ff00');haze.addColorStop(.8,'#8dc6fc45');
+  haze.addColorStop(.85,'#bddfff75');haze.addColorStop(1,'#a8cdff00');
   g.fillStyle=haze;g.fillRect(0,topLine-40,W,baseY-topLine+105);
-  line(left,topLine,left,baseY,'#83c1c990');
+  line(left,topLine,left,baseY,'#799cca9f');
   for(let tick=0;tick<=cm(list[0]);tick+=10){
    const y=baseY-tick*unit;
    if(tick%30===0){
-    line(left,y,end,y,tick===0?'#a6dad7a6':'#99d2d735',1,tick===0?[]:[5,4]);
-    type(String(tick),left-12,y+6,16,'#a5c9cf','right')
+    line(left,y,end,y,tick===0?'#4376bc87':'#608ec452',1,tick===0?[]:[5,4]);
+    type(String(tick),left-12,y+6,16,'#425e7f','right')
    }
-   line(left,y,left+(tick%30===0?14:7),y,'#bde8ec9e')
+   line(left,y,left+(tick%30===0?14:7),y,'#5182bfc9')
   }
   let cursor=left;
   list.forEach((b,i)=>{
@@ -256,29 +258,29 @@ async function poster(asset,en=false){
    g.save();
    g.translate(x,baseY);g.scale(visible*px*.58,Math.max(7,h*.042));
    const shade=g.createRadialGradient(0,0,0,0,0,1);
-   shade.addColorStop(0,'#001317ef');shade.addColorStop(1,'#00131700');
+   shade.addColorStop(0,'#26498269');shade.addColorStop(1,'#3f609c00');
    g.fillStyle=shade;g.fillRect(-1,-1,2,2);g.restore();
    g.drawImage(portraits[start+i],x-cx*px,baseY-foot*px,pw*px,ph*px);
-   line(x-18,z-8,x+18,z-8,'#ffe2a699',1);
+   line(x-18,z-8,x+18,z-8,'#d87526aa',1);
    type(cm(b)+' cm'+mark(b),x,z-17,21,gold,'center','500');
    const common=en?b.en.replace(/ Penguin$/,''):b.name;
    type(common,x,baseY+31,en?18:21,ink,'center','600',sans,colWidth-6);
    const [genus,species]=b.scientific.split(' ');
-   type(genus,x,baseY+55,17.5,'#b6d2d4','center','italic',serif,colWidth-9);
-   type(species,x,baseY+74,17.5,'#b6d2d4','center','italic',serif,colWidth-9);
+   type(genus,x,baseY+55,17.5,'#3f5b82','center','italic',serif,colWidth-9);
+   type(species,x,baseY+74,17.5,'#3f5b82','center','italic',serif,colWidth-9);
    cursor+=colWidth;
   })
  }
  row(0,9,554);row(9,10,903);
- line(64,1003,1856,1003,'#78a9af73');
+ line(64,1003,1856,1003,'#81a8d768');
  type(choice('所有企鹅按相同比例绘制。身高为区间时，取中点并四舍五入到厘米。','All birds use one scale. Height ranges are shown at their midpoint rounded to a centimetre.'),64,1033,16,muted);
  type(choice('＊东、西跳岩企鹅共用南跳岩企鹅 45–55 cm 的身高范围，图示取 50 cm。','* Eastern and Western Rockhoppers use the Southern Rockhopper height range of 45–55 cm, shown at 50 cm.'),64,1059,16,muted);
  type(choice('身高资料   Penguins International  ·  ASOC','Heights   Penguins International  ·  ASOC'),1856,1033,16,muted,'right');
- type(choice('企鹅大全   /   企鹅照相馆   ·   AI 写实创作','Penguin Atlas   /   Photo Booth   ·   AI portraits'),1856,1059,16,aqua,'right');
+ type(choice('企鹅大全   /   PenguinTeo   ·   Tripo H3.5 三维示意','Penguin Atlas   /   PenguinTeo   ·   Tripo H3.5 models'),1856,1059,16,aqua,'right');
  const blob=await new Promise(done=>canvas.toBlob(done,'image/png'));
  if(!blob)throw Error('Unable to encode height plate');
  return blob
 }
 
-return {cm,range,shared,groupRef,mark,cutout,frame,order,widthInCm,orbitWidth,mount,poster};
+return {cm,range,shared,groupRef,mark,cutout,art,frame,order,widthInCm,orbitWidth,mount,poster};
 })();

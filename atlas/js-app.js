@@ -59,7 +59,7 @@ const plate=(id,cls='',loading='lazy')=>`<img class="${cls}" loading="${loading}
 const pic=(p,small=true,alt='',lazy='lazy')=>`<img loading="${lazy}" src="${asset('photos/'+p.id+(small?'-s':'')+'.webp')}" data-file="photos/${p.id}${small?'-s':''}.webp" alt="${esc(alt)}" draggable="false" style="object-position:${p.focus}">`;
 const picture=(a,load='lazy',cls='')=>`<img loading="${load}" src="${asset('art/'+a.id+'.webp')}" data-file="art/${a.id}.webp" class="${cls}" alt="${esc(titleOf(a))}" draggable="false">`;
 const STORE='southern-penguins-v1';
-const defaults=()=>({lang:'zh',favorites:[],art:[],notes:{},seen:[],discovered:[],compare:['emperor','king','little'],attempts:[],names:true,theme:'night'});
+const defaults=()=>({lang:'zh',favorites:[],art:[],notes:{},seen:[],discovered:[],compare:['emperor','king','little'],attempts:[],names:true,theme:'daylight'});
 let log=defaults(),memoryOnly=false;
 try{log={...defaults(),...JSON.parse(localStorage.getItem(STORE)||'{}')}}catch{memoryOnly=true}
 const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(log));memoryOnly=false}catch{memoryOnly=true;toast(t('浏览器无法保存，记录仅在本次浏览有效','Storage unavailable. Changes last for this visit.'))}};
@@ -99,18 +99,85 @@ modal.addEventListener('cancel',e=>{e.preventDefault();dismiss()});
 modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismiss()}});
 
 
-function logo(){return `<a class="brand" href="#home" aria-label="${t('企鹅大全首页','Penguin Atlas home')}"><img src="${asset('icons/penguin.png')}" width="45" height="45" alt=""><span>企鹅大全<small>PENGUIN ATLAS</small></span></a>`}
+function logo(){return `<a class="brand" href="#studio" aria-label="${t('企鹅大全首页','Penguin Atlas home')}"><img src="${asset('icons/penguin.png')}" width="45" height="45" alt=""><span>企鹅大全<small>PENGUIN ATLAS</small></span></a>`}
 const boothLabel=()=>`<span>${t('<span class="booth-prefix">企鹅</span>照相馆','<span class="booth-prefix">Photo </span>booth')}</span>`;
 function navItems(){
  return [['home','企鹅图鉴','Atlas','book'],['booth','企鹅照相馆','Photo booth','camera'],['photos','野外实拍','Photos','camera'],['habitats','栖息地','Habitats','map'],['studio','3D 标本','3D lab','cube'],['art','插画馆','Gallery','brush'],['compare','同尺对比','Compare','ruler'],['quiz','识鹅练习','Quiz','focus'],['journal','我的图鉴','Journal','save']];
 }
 const currentNav=()=>({wall:'home',materials:'studio',model:'studio',photo:'photos',plate:'art',walk:'habitats'}[page]||page);
 function navigation(mobile=false){
- return navItems().map(([key,zh,en,icon])=>`<a href="#${key}" ${key===currentNav()?'aria-current="page"':''}>${mobile?I(icon,19):key==='booth'?I(icon,16):''}${t(zh,en)}</a>`).join('')
+ return navItems().map(([key,zh,en,icon])=>{
+  const title=t(zh,en),current=key===currentNav()?'aria-current="page"':'';
+  const pictogram=mobile?I(icon,19):key==='booth'?I(icon,16):'';
+  const text=!mobile&&key==='booth'?t('<span class="nav-prefix">企鹅</span>照相馆','<span class="nav-prefix">Photo </span>booth'):title;
+  return `<a href="#${key}" ${current} aria-label="${title}">${pictogram}<span>${text}</span></a>`;
+ }).join('');
 }
+// Keep the nine main sections usable even inside a narrow split view.
+// The full menu remains a shortcut for jumping to any offscreen section.
+let clearSections;
+function sections(){
+ const edge=(name,icon,label)=>`<button class="section-step ${name}" type="button" aria-label="${label}" aria-controls="atlas-sections">${I(icon,16)}</button>`;
+ return `<div class="section-rail">
+  ${edge('section-prev','prev',t('向左浏览栏目','Scroll sections left'))}
+  <nav class="navlinks" id="atlas-sections" aria-label="${t('主导航','Main')}">${navigation()}</nav>
+  ${edge('section-next','next',t('向右浏览栏目','Scroll sections right'))}
+ </div>`;
+}
+function wireSections(){
+ clearSections?.();
+ if(mast.hidden)return;
+ const rail=$('.section-rail',mast),track=$('.navlinks',rail);
+ const prev=$('.section-prev',rail),next=$('.section-next',rail);
+ const links=$$('a',track);
+ function limits(){
+  prev.disabled=track.scrollLeft<1;
+  next.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-1;
+ }
+ function reveal(link,center){
+  if(!link)return;
+  const box=track.getBoundingClientRect(),b=link.getBoundingClientRect();
+  if(center||b.left<box.left-.5||b.right>box.right+.5){
+   const slots=Number(getComputedStyle(rail).getPropertyValue('--slots'));
+   const delta=slots?-Math.floor((slots-1)/2)*b.width:(b.width-box.width)/2;
+   track.scrollLeft+=b.left-box.left+delta;
+  }
+ }
+ function fit(){
+  if(!rail.isConnected)return;
+  rail.classList.toggle('scrollable',innerWidth<=660||track.scrollWidth>rail.clientWidth+1);
+  reveal(track.contains(document.activeElement)?document.activeElement:$('[aria-current]',track),true);
+  limits();
+ }
+ function scroll(direction){
+  track.scrollBy({left:direction*Math.max(track.clientWidth*.72,135),behavior:smooth()});
+ }
+ prev.onclick=()=>scroll(-1);next.onclick=()=>scroll(1);
+ track.onscroll=limits;
+ track.onfocusin=e=>reveal(e.target.closest('a'),false);
+ track.onkeydown=e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  const i=links.indexOf(e.target);
+  if(i===-1)return;
+  const j={ArrowLeft:wrap(i-1,links.length),ArrowRight:wrap(i+1,links.length),Home:0,End:links.length-1}[e.key];
+  if(j===undefined)return;
+  e.preventDefault();e.stopPropagation();
+  links[j].focus({preventScroll:true});reveal(links[j],false);
+ };
+ const observer=new ResizeObserver(fit);
+ observer.observe(rail);
+ document.fonts.ready.then(fit);
+ fit();
+ clearSections=()=>observer.disconnect();
+}
+function markScroll(){mast.classList.toggle('raised',scrollY>2)}
+window.addEventListener('scroll',markScroll,{passive:true});
+
+
 function head(){
- document.documentElement.lang=t('zh-CN','en');document.documentElement.dataset.theme=log.theme;
- mast.innerHTML=`<div class="wrap navbar"><div class="identity">${logo()}<button type="button" class="switch" aria-label="${t('切换图鉴与素材库','Switch field guides')}" aria-haspopup="dialog" title="${t('切换图鉴','Switch guides')}" data-do="switch"><span>${t('切换','')}</span>${I('swap',16)}</button></div><nav class="navlinks" aria-label="${t('主导航','Main')}">${navigation()}</nav><div class="toptools">${iconBtn('search',t('搜索企鹅','Search'),'search','tool')}${pill(t('中','EN'),'language','globe','tool lang','aria-label="'+t('语言','Language')+'"')}${H('walk/ice',t('极地漫游','360° tour'),'vr','btn primary tour')}${iconBtn('menu',t('目录','Menu'),'menu','tool burger')}</div></div>`;
+ document.documentElement.lang=t('zh-CN','en');document.documentElement.dataset.theme='daylight';
+ mast.innerHTML=`<div class="wrap navbar"><div class="identity">${logo()}<button type="button" class="switch" aria-label="${t('切换图鉴与素材库','Switch field guides')}" aria-haspopup="dialog" title="${t('切换图鉴','Switch guides')}" data-do="switch"><span>${t('切换','')}</span>${I('swap',16)}</button></div>${sections()}<div class="toptools">${iconBtn('search',t('搜索企鹅','Search'),'search','tool')}${pill(t('中','EN'),'language','globe','tool lang','aria-label="'+t('语言','Language')+'"')}${H('walk/ice',t('极地漫游','360° tour'),'vr','btn primary tour')}${iconBtn('menu',t('目录','Menu'),'menu','tool burger')}</div></div>`;
+ wireSections();markScroll();
  footer.innerHTML=`<div class="wrap footbar">${logo()}<span class="footText">${t('从南极海冰到赤道群岛，认识 6 属 19 种企鹅。','19 species in 6 genera, from Antarctic ice to the equator.')}</span><button class="plain" data-do="sources">${I('book',16)}${t('图版与来源','About & sources')}</button>${iconBtn('up',t('回到顶部','Back to top'),'top')}</div>`;
 }
 function switchGuide(){
@@ -248,7 +315,7 @@ function heightInfo(){
  <div class="scale-sample">${[byId.emperor,byId.king,byId.little].map(b=>`<a href="#model/${b.slug}"><span class="measured" style="height:${scale.cm(b)}px">${boothImage(b)}</span><b>${smallName(b)}</b><small>${stature(b)}</small></a>`).join('')}</div>
  <p>${t('所有企鹅共用一把厘米尺。每只企鹅从脚底到轮廓最高点的距离，按成鸟参考身高绘制。有范围时取区间中点，四舍五入到厘米。','All rows use a single scale in centimetres. The figure extends from foot to highest visible point. For height ranges we use the midpoint rounded to a centimetre.')}</p>
  <p>${t('＊东、西跳岩企鹅共用南跳岩企鹅 45–55 cm 的参考范围，在图中都画成 50 cm。物种页另列体长。','* Both Eastern and Western Rockhoppers use the Southern Rockhopper range of 45–55 cm, plotted at 50 cm. Their species accounts list body length separately.')}</p>
- <p>${t('写实图来自企鹅照相馆，由 AI 创作。横向拖动可预览三维模型，点开后能转动、放大、展开双鳍。姿态和个体都会影响实际高度。','The AI portraits come from the photo booth. Drag to preview the 3D models or open one to turn, zoom and spread the flippers. Posture and individual sizes vary.')}</p>
+ <p>${t('图版由三维模型渲染，模型以照相馆的 AI 立绘为原型。横向拖动可预览三维模型，点开后能转动、放大、展开双鳍。姿态和个体都会影响实际高度。','The plates show 3D reconstructions of AI artwork from the photo booth. Drag to preview the 3D models or open one to turn, zoom and spread the flippers. Posture and individual sizes vary.')}</p>
  <div class="links">${ext(byId.emperor.sources[0],'Penguins International')}${ext(scale.groupRef,t('南极与南大洋联盟','ASOC'))}${H('sources',t('全部资料','All references'),'book','plain')}</div>
  ${pill(saveChartLabel()+' · PNG','save-height','download','btn primary chart-save')}</div>`,'height-dialog')
 }
@@ -361,21 +428,245 @@ function featured(){
 let category='all',orderBy='order',pattern='',selectText='',guard='';
 const clans=[...new Set(birds.map(b=>b.scientific.split(' ')[0]))];
 const clanName=gen=>t(birds.find(b=>b.scientific.startsWith(gen+' ')).genus,gen);
+// Switch between shared-scale plates and head views rendered from the same
+// GLBs. Both gallery modes keep the current filters and have a direct link.
+// The exhibition and the species account share one skinned-model renderer.
+// The landscape is a separate, reusable WebGL context behind the specimen.
+let exhibitionId='emperor',snowMode=false,calm=reduceMotion.matches;
+function polarControls(){
+ return `<div class="climate">
+  <button type="button" class="day-change" aria-pressed="${snowMode}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.5 2.5m11 11L20 20M4 20l2.5-2.5m11-11L20 4"/></svg><span></span></button>
+  <button type="button" class="hold"></button>
+ </div>`;
+}
+function backdrop(scope,small=false,callback=()=>{}){
+ const sea=$('.polar-sky',scope);
+ const sky=window.PolarScene?.mount(sea,asset('reunion/iceblue.webp'),{small,frost:snowMode,still:calm});
+ const snow=$('.day-change',scope),hold=$('.hold',scope);
+ const update=()=>{
+  if(!snow||!hold)return;
+  $('span',snow).textContent=snowMode?t('飞雪','Snow'):t('晨光','Dawn');
+  snow.title=snowMode?t('切换晨光','Switch to dawn'):t('切换飞雪','Switch to snow');
+  snow.setAttribute('aria-label',snow.title);snow.setAttribute('aria-pressed',String(snowMode));
+  hold.title=calm?t('播放环境动效','Play motion'):t('暂停环境动效','Pause motion');
+  hold.setAttribute('aria-label',hold.title);hold.innerHTML=I(calm?'play':'pause',16);
+  scope.classList.toggle('snowing',snowMode);
+  scope.classList.toggle('calm',calm);
+ };
+ if(snow)snow.onclick=()=>{snowMode=!snowMode;sky?.snow(snowMode);update();callback()};
+ const pause=stop=>{calm=stop;sky?.pause(calm);update();callback()};
+ if(hold)hold.onclick=()=>pause(!calm);
+ const preference=()=>pause(reduceMotion.matches);
+ reduceMotion.addEventListener('change',preference);
+ update();
+ return ()=>{sky?.destroy();reduceMotion.removeEventListener('change',preference)};
+}
+function exhibit(){
+ if(Object.hasOwn(byId,arg))exhibitionId=arg;
+ document.body.dataset.exhibit='true';footer.hidden=true;
+ main.innerHTML=`<div class="exhibit">
+   <div class="polar-sky" aria-hidden="true"></div>
+   <section class="ex-hero">
+    <div class="ex-copy" aria-live="polite"></div>
+    <div class="ex-animal" tabindex="0" role="group" aria-busy="true">
+     <div class="ex-contact"></div><div class="ex-poster"></div>
+    </div>
+    <div class="ex-tools">
+     <button class="ex-wing" type="button" aria-pressed="false" disabled>${I('waves',18)}<span>${t('展鳍','Spread')}</span></button>
+     <button class="ex-reset" type="button" aria-label="${t('恢复初始角度','Reset angle')}" title="${t('恢复初始角度','Reset angle')}">${I('reset',17)}</button>
+    </div>
+    <div class="ex-hint">${I('spin',17)} <span>${t('拖动旋转','Drag to turn')}</span></div>
+    ${polarControls()}
+   </section>
+   <nav class="ex-shelf" aria-label="${t('切换标本','Choose specimen')}">
+    <div class="ex-topline">
+      <span class="ex-collection">${t('企鹅科','Spheniscidae')}<i></i>${t('6 属 · 19 种','6 genera · 19 species')}</span>
+      <div class="ex-mode">${H('studio/head',t('羽毛特写','Feather details'),'focus','plain')}${H('studio/all',t('全部标本','All specimens'),'grid','plain')}</div>
+    </div>
+    <div class="ex-rail">
+     <button class="ex-prev" aria-label="${t('上一只','Previous specimen')}">${I('prev',22)}</button>
+     <div class="ex-scroll">${birds.map(b=>`<button type="button" data-id="${b.slug}" title="${esc(nameOf(b))}" aria-label="${esc(nameOf(b))}"><img alt="" draggable="false" loading="lazy" src="${asset('mini/'+b.slug+'.webp')}"><span>${smallName(b)}</span></button>`).join('')}</div>
+     <button class="ex-next" aria-label="${t('下一只','Next specimen')}">${I('next',22)}</button>
+    </div>
+   </nav>
+  </div>`;
+ const root=$('.exhibit'),caption=$('.ex-copy'),target=$('.ex-animal'),poster=$('.ex-poster'),contact=$('.ex-contact');
+ const spread=$('.ex-wing'),reset=$('.ex-reset'),track=$('.ex-scroll');
+ let engine=getRenderer(),info=null,dead=false,ticket=0,raf=0,now=0,phase=0,selected=byId[exhibitionId];
+ let frost=snowMode?1:0;
+ let startAngle=0,base=0,yaw=0,pitch=0,lastPitch=0,arm=0,open=0,drag=false,hand=false,strip=null,aspect=1;
+ const climate=backdrop(root,false,()=>{now=0;frame()});
+ function frame(){if(!dead&&!raf&&!document.hidden)raf=requestAnimationFrame(draw)}
+ function fit(){
+  aspect=target.clientWidth/Math.max(1,target.clientHeight);
+  if(info)engine?.resize(target.clientWidth,target.clientHeight);
+  frame();
+ }
+ function draw(ms){
+   raf=0;
+   if(dead||document.hidden)return;
+   if(!info&&!strip)return;
+   if(!drag&&now&&ms-now<32){frame();return}
+   const dt=now?Math.min(.12,(ms-now)/1000):0;now=ms;
+   frost=calm?+snowMode:frost+(+snowMode-frost)*(1-Math.exp(-dt*2.1));
+   if(Math.abs(frost-Number(snowMode))<.002)frost=+snowMode;
+   const alive=!calm&&!hand&&!drag&&!modal.open;
+   if(alive)phase+=dt;
+   const follow=calm||drag?1:1-Math.exp(-dt*10.2);
+   const goal=base+(hand||drag?0:.29*Math.sin(phase*.49)+.085*Math.sin(phase*1.013));
+   yaw+=(goal-yaw)*follow;
+   lastPitch+=(pitch-lastPitch)*follow;
+   arm+=(open-arm)*(calm?1:1-Math.exp(-dt*5.9));
+   if(Math.abs(open-arm)<.001)arm=open;
+   if(info){
+    const maxH=innerWidth<741?.845:.858;
+    // On narrow screens the visible width matters more than the depth
+    // of the bill or tail. Follow the projected hull with a gentle margin.
+    const hull=info.outline;
+    let left=0,right=0;
+    for(let i=0;i<hull.length;i+=2){
+      const x=hull[i]*Math.cos(yaw)+hull[i+1]*Math.sin(yaw);
+      left=Math.min(left,x);right=Math.max(right,x);
+    }
+    const pad=.055;
+    const closed=Math.min(info.radius,(right-left)*.5+pad);
+    const need=closed*(1-arm)+Math.max(info.openRadius,closed)*arm;
+    const span=Math.min(maxH,.936*aspect/need);
+    const shift=clamp((maxH*info.radius/aspect-.75)*2.2,0,1);
+    const horizontal=-(left+right)*.5*(1-arm)*shift;
+    const toe=.065+.195*(maxH-span);
+    const angle=lastPitch;
+    engine.draw({sun:true,span,base:.5-toe,yaw,pitch:angle,x:horizontal,open:arm,frost});
+    const [gx,,gz]=info.ground;
+    contact.style.left=50+50*span*(gx*Math.cos(yaw)+gz*Math.sin(yaw)+horizontal)/aspect+'%';
+    contact.style.bottom=(toe*100)+'%';
+    contact.style.width=Math.min(51,span*42/aspect)+'%';contact.style.opacity=String(.94-Math.abs(angle)*1.6);
+    target.dataset.mode='webgl';poster.hidden=true;target.setAttribute('aria-busy','false');
+   }else if(strip)frameStyle(strip,yaw);
+   if(alive||drag||frost!==Number(snowMode)||arm!==open||Math.abs(goal-yaw)>.0003||Math.abs(pitch-lastPitch)>.0003)frame()
+ }
+ function wings(on){
+  open=+on;spread.setAttribute('aria-pressed',String(on));
+  $('span',spread).textContent=on?t('收鳍','Fold'):t('展鳍','Spread');
+  frame();
+ }
+ function useStrip(b){
+   if(dead||selected!==b)return;
+   engine?.canvas.remove();engine?.cancel();engine=null;info=null;
+   spread.hidden=true;target.dataset.mode='turntable';poster.hidden=false;
+   const pre=new Image();
+   pre.onload=()=>{
+    if(dead||selected!==b)return;
+    poster.innerHTML='<span class="turntable ex-orbit"></span>';
+    strip=poster.firstChild;strip.style.backgroundImage='url('+pre.src+')';frameStyle(strip,yaw);
+    target.setAttribute('aria-busy','false');frame();
+   };
+   pre.onerror=()=>{if(!dead&&selected===b)target.setAttribute('aria-busy','false')};
+   pre.src=asset('angles/'+b.slug+'.webp');
+ }
+ function lost(e){e.preventDefault();rendererFailed=true;sharedRenderer=null;useStrip(selected)}
+ const canvas=engine?.canvas;
+ if(canvas){target.append(canvas);canvas.removeAttribute('style');canvas.setAttribute('aria-hidden','true');canvas.addEventListener('webglcontextlost',lost)}
+ function choose(b,update=true){
+   const n=++ticket,id=b.slug,d=textOf(b);
+   exhibitionId=id;selected=b;info=strip=null;hand=false;phase=pitch=lastPitch=now=arm=0;
+   yaw=base=startAngle=poseFor(id);wings(false);spread.disabled=true;
+   target.setAttribute('aria-label',nameOf(b)+' · '+t('拖动旋转，左右方向键切换物种','Drag to turn. Use arrow keys for species.'));
+   target.dataset.mode='loading';target.setAttribute('aria-busy','true');
+   poster.hidden=false;poster.innerHTML=plate(id,'','eager');
+   caption.innerHTML=`<div class="ex-spec">
+      <p class="ex-kicker"><span>${num(b.idx+1,2)} <i>/</i> 19</span><b></b><em>${t(b.en,b.scientific.split(' ')[0])}</em><small>${b.en.replace(/ Penguin$/,'')}</small></p>
+      <h1 class="${(log.lang==='en'?b.en.length/3.85:b.name.length)>=7?'longer':(log.lang==='en'?b.en.length/3.8:b.name.length)>5?'long':''}">${nameOf(b)}</h1><p class="ex-latin">${b.scientific}</p>
+      <p class="ex-mark">${esc(d.marks[0])}${t('。','')}</p>
+      <div class="ex-numbers">
+       <div><button type="button" data-do="evidence:${id}:scale" title="${heightHint()}" aria-haspopup="dialog"><small>${t('参考身高','Reference height')}</small><strong>${scale.cm(b)} <span class="ex-unit">cm${scale.mark(b)}</span></strong></button></div>
+       <div><button type="button" data-do="evidence:${id}:metrics" aria-haspopup="dialog"><small>${t('体重','Weight')}</small><strong>${b.weight} <span class="ex-unit">kg</span></strong></button></div>
+       <div><button type="button" data-do="evidence:${id}:status" aria-haspopup="dialog"><small>${t('保护等级','IUCN')}</small><strong>${t(statusName(b.status)+' · ','')}${b.status}</strong></button></div>
+      </div>
+      <div class="ex-links"><a class="ex-enter" href="#model/${id}">${t('观察标本','Explore in 3D')}<svg width="28" height="15" viewBox="0 0 28 15" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M1 7.5h25M19 1l7 6.5-7 6.5"/></svg></a>
+       ${H('sources/'+id,t('资料出处','Sources'),'book','ex-credit')}</div></div>`;
+   if(update){
+     const path='studio/'+id;history.replaceState(history.state,'','#'+path);currentRoute=path;arg=id;
+   }
+   document.title=nameOf(b)+' · '+t('企鹅大全 · 3D 标本','Penguin Atlas · 3D');
+   const items=$$('button',track);
+   for(const btn of items)btn.setAttribute('aria-pressed',String(btn.dataset.id===id));
+   const item=items[b.idx],scroll=item.offsetLeft-(track.clientWidth-item.clientWidth)/2;
+   track.scrollTo({left:Math.max(0,scroll),behavior:update&&!calm?'smooth':'instant'});
+   if(!engine){useStrip(b);return}
+   engine.use(id).then(f=>{
+    if(dead||n!==ticket||!engine)return;
+    info=f;spread.disabled=false;fit()
+   }).catch(e=>{if(!dead&&n===ticket&&e.name!=='AbortError')useStrip(b)});
+ }
+ const previous=()=>choose(birds[wrap(selected.idx-1,birds.length)]);
+ const next=()=>choose(birds[wrap(selected.idx+1,birds.length)]);
+ const keys=e=>{
+  if(modal.open||e.ctrlKey||e.metaKey||e.altKey||['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+   e.preventDefault();e.key==='ArrowLeft'?previous():next();
+  }
+ };
+ const wake=()=>{now=0;frame()};
+ document.addEventListener('keydown',keys);document.addEventListener('visibilitychange',wake);
+ $('.ex-prev',root).onclick=previous;$('.ex-next',root).onclick=next;
+ track.onclick=e=>{const btn=e.target.closest('[data-id]');if(btn&&btn.dataset.id!==selected.slug)choose(byId[btn.dataset.id])};
+ spread.onclick=()=>wings(!open);
+ reset.onclick=()=>{hand=false;phase=0;base=startAngle;pitch=0;wings(false);frame()};
+ gestures(target,{
+  start(){drag=true;hand=true;base=yaw;frame()},
+  move(dx,dy){base+=dx*.009;pitch=clamp(pitch+dy*.002,-.24,.25);frame()},
+  end(){drag=false;frame()}
+ });
+ const observer=new ResizeObserver(fit);observer.observe(target);
+ choose(selected,false);
+ dispose=()=>{
+  dead=true;ticket++;observer.disconnect();cancelAnimationFrame(raf);climate();
+  document.removeEventListener('keydown',keys);document.removeEventListener('visibilitychange',wake);
+  if(canvas){canvas.removeEventListener('webglcontextlost',lost);canvas.remove()}
+  engine?.cancel();delete document.body.dataset.exhibit;
+ };
+}
+
+function specimenSwitch(){
+ return `<nav class="specimen-switch" aria-label="${t('标本视角','Specimen views')}">${[
+  ['studio/all','ruler',t('同尺全身','To scale')],['studio/head','focus',t('羽毛特写','Feather detail')]
+ ].map(([href,icon,label])=>`<a href="#${href}"${(arg==='head')===(href==='studio/head')?' aria-current="page"':''}>${I(icon,17)}${label}</a>`).join('')}</nav>`;
+}
+function headCard(b){
+ const id=b.slug;
+ const [,zh,en]=evidence.forBird(b).views[0];
+ return `<article class="birdcard head-study">
+ <a href="#model/${id}/head"><div class="thumb">
+ <img src="${asset('plumage/'+id+'.webp')}" data-file="plumage/${id}.webp" width="620" height="521" alt="${esc(nameOf(b)+' · '+t(zh,en))}" draggable="false" loading="lazy">
+ <span class="head-mark">${I('focus',15)} ${t(zh,en)}</span></div>
+ <div class="b-text"><div class="b-aux"><span>${t(b.genus,b.scientific.split(' ')[0])}</span>${stat(b)}</div>
+ <h3>${nameOf(b)}</h3><i>${b.scientific}</i></div></a>${bookButton(id,'favorites','mini-save round')}</article>`;
+}
+
 function catalog(studio){
  const total=birds.length;
- const room=H('booth',t('企鹅照相馆','Photo booth'),'camera','studio-booth');
- const describe=studio?t(room+'里的 19 只企鹅按成鸟身高等比展示。拖动预览 3D，点开看细节。',room+' portraits share one adult height scale. Drag to preview a 3D model or open it to explore.'):t('每种企鹅两张野外照片。看清它的模样，再看看它生活的地方。','Two wild photographs for each species, from close portraits to colony life.');
- main.innerHTML=`<div class="wrap catalog">
- ${heading(studio?t('立体图版 · 19 种','19 SPECIMENS'):t('野外影像 · 38 张','38 FIELD PHOTOGRAPHS'),studio?t('3D 标本室','3D specimen room'):t('野外实拍','Field photographs'),describe,studio?`<div class="tools">${iconBtn('info',heightHint(),'height-info')}${H('wall/3d',t('身高全图','Height chart'),'ruler','btn primary')}</div>`:H('quiz',t('识鹅练习','Try the quiz'),'focus','btn primary'),studio?'cube':'camera')}
- <div class="catalog-filter">${chips([['all',t('全部','All')],...clans.map(v=>[v,clanName(v)])],category,'clan')}<div class="options">${selectField('guard',[['',t('全部等级','All categories')],...['CR','EN','VU','NT','LC'].map(s=>[s,statusName(s)])],guard)}${selectField('sort',[['order',t('图鉴顺序','Atlas order')],['large',t('身高从高到低','By height')],['alpha',t('学名排序','Scientific name')]],orderBy)}</div></div>
- <div class="catalog-tools">${searchBox(t('搜名称、特征或分布地','Name, field mark or location'),'catalogSearch',selectText)}<span class="metatext" id="results" aria-live="polite"></span></div>
+ if(studio&&$('.studio-day',main)){dispose?.();dispose=null}
+ const describe=studio&&arg==='head'?t('逐只看眼环、耳斑和冠羽。点开任意一张，可转动模型，和野外照片对照。','Inspect eye rings, ear patches and crests. Open a portrait to turn it or compare it with field photographs.'):studio?t('拖动企鹅看不同角度，点开可展鳍、对照实拍和查阅出处。','All 19 models share an adult height scale. Drag to turn, or open to spread flippers, compare field photos and check sources.'):t('每种企鹅两张野外照片。看清它的模样，再看看它生活的地方。','Two wild photographs for each species, from close portraits to colony life.');
+ main.innerHTML=`<div class="wrap catalog${studio?' studio-day':''}">
+ ${heading(studio?t('立体图版 · 19 种','19 SPECIMENS'):t('野外影像 · 38 张','38 FIELD PHOTOGRAPHS'),studio?(arg==='head'?t('羽毛特写','Feather studies'):t('标本目录','Specimens')):t('野外实拍','Field photographs'),describe,studio?`<div class="tools">${H('studio',t('返回展厅','Exhibition'),'prev','plain foyer-link')}${iconBtn('info',heightHint(),'height-info')}${H('wall/3d',t('身高全图','Height chart'),'ruler','btn primary')}</div>`:H('quiz',t('识鹅练习','Try the quiz'),'focus','btn primary'),studio?'cube':'camera')}
+ <div class="catalog-filter">${chips([['all',t('全部','All')],...clans.map(v=>[v,clanName(v)])],category,'clan')}<div class="options">${selectField('mobile-clan',[['all',t('全部属','All genera')],...clans.map(v=>[v,clanName(v)])],category,'mobile-clan')}${selectField('guard',[['',t('全部等级','All categories')],...['CR','EN','VU','NT','LC'].map(s=>[s,statusName(s)])],guard)}${selectField('sort',[['order',t('图鉴顺序','Atlas order')],['large',t('身高从高到低','By height')],['alpha',t('学名排序','Scientific name')]],orderBy)}</div></div>
+ <div class="catalog-tools">${studio?specimenSwitch():''}${searchBox(t('搜名称、特征或分布地','Name, field mark or location'),'catalogSearch',selectText)}<span class="metatext" id="results" aria-live="polite"></span></div>
  <div id="cards"></div></div>`;
  $('#catalogSearch').oninput=e=>{selectText=e.target.value;renderCards(studio)};
+ $('#mobile-clan').onchange=e=>{category=e.target.value;catalog(studio)};
  $('#guard').onchange=e=>{guard=e.target.value;catalog(studio)};
  $('#sort').onchange=e=>{orderBy=e.target.value;catalog(studio)};
  renderCards(studio);
+ if(studio){
+  const panel=$('.studio-day .heading');
+  panel.insertAdjacentHTML('afterbegin','<div class="polar-sky" aria-hidden="true"></div>');
+  panel.insertAdjacentHTML('beforeend',polarControls());
+  dispose=backdrop(panel,true);
+ }
 }
 function birdCard(b,studio=false){
+ if(studio&&arg==='head')return headCard(b);
  return `<article class="birdcard ${studio?'specimen-card':'photo-card'}">
  <a href="#${studio?'model':'photo'}/${b.slug}"><div class="thumb">${studio?`<div class="card-measure"><span class="measured" data-cm="${scale.cm(b)}" style="height:${scale.cm(b)/1.2}%">${boothImage(b,'lazy')}</span></div><span class="model-tag">${I('cube',16)} ${stature(b)}</span>`:pic(b.pics[0],true,nameOf(b))}</div><div class="b-text"><div class="b-aux"><span>${t(b.genus,b.scientific.split(' ')[0])}</span>${stat(b)}</div><h3>${nameOf(b)}</h3><i>${b.scientific}</i></div></a>${bookButton(b.slug,'favorites','mini-save round')}</article>`;
 }
@@ -385,7 +676,7 @@ function renderCards(studio){
  if(orderBy==='alpha')list.sort((a,b)=>a.scientific.localeCompare(b.scientific));
  $('#results').textContent=t('共 '+list.length+' 种',list.length+' species');
  $('#cards').innerHTML=list.length?`<div class="bird-grid ${studio?'model-grid':''}">${list.map(b=>birdCard(b,studio)).join('')}</div>`:empty(t('没找到匹配的企鹅','No matches'),pill(t('清除筛选','Clear filters'),'catalog-reset','reset'));
- if(studio)$$('.specimen-card>a').forEach((el,i)=>turnTile(el,list[i].slug));
+ if(studio&&arg!=='head')$$('.specimen-card>a').forEach((el,i)=>turnTile(el,list[i].slug));
 }
 function contentLink(id,key='model'){return H(key+'/'+id,nameOf(byId[id]),'','plain')}
 let sharedRenderer,rendererFailed=false;
@@ -428,160 +719,318 @@ function gestures(el,handlers){
 }
 let sceneControl,lifeSize=false;
 function bindModel(id){
- const host=$('#render'),view=$('#stage'),engine=getRenderer();
+ const host=$('#render'),view=$('#stage'),bird=byId[id];
  if(!host)return ()=>{};
- const bird=byId[id],cm=scale.cm(bird),study=$('.study-bird',host),lock=$('[data-do="model:scale"]');
- const originZoom=.9;
- const rest=()=>({yaw:poseFor(id),pitch:0,zoom:originZoom,open:0,x:0,y:0});
- let now=rest(),target={...now},spin=false,raf=0,last=0,dead=false,pan=false,photoMode=true;
- let strip,stripHost;
- if(engine){
-   engine.use(id);host.append(engine.canvas);engine.canvas.removeAttribute('style');
-   engine.canvas.setAttribute('aria-hidden','true');
- }else{
-   stripHost=document.createElement('span');stripHost.className='study-sequence measured';
-   strip=document.createElement('span');strip.className='turntable model-strip';strip.style.backgroundImage='url('+asset('angles/'+id+'.webp')+')';stripHost.append(strip);host.append(stripHost);
-   for(const x of ['spread','above'])$('[data-do="model:'+x+'"]')?.setAttribute('hidden','');
+ const engine=getRenderer(),cm=scale.cm(bird),lock=$('[data-do="model:scale"]',view);
+ const study=$('.study-bird',host),phoneRef=$('.match-panel',view);
+ const status=$('.model-caption'),poster=$('.model-loading',host);
+ const fitRatio=()=>host.clientWidth/Math.max(1,host.clientHeight);
+ const rest=()=>({yaw:poseFor(id),pitch:.042,zoom:1,open:0,x:0,y:0,ax:0,ay:0,az:0});
+ let now=rest(),target=rest(),ready=false,pan=false,photoMode=false,dead=false,spin=false,last=0,raf=0;
+ let fallback=false,stripHost,strip,photoIndex=0,frame,selected='natural',compare=false,focus=null;
+ const spinButton=$('[data-do="model:spin"]'),armButton=$('[data-do="model:spread"]');
+ const setEmphasis=(node,v)=>node?.setAttribute('aria-pressed',String(!!v));
+ function active(which=''){
+   selected=which;
+   $$('#views [data-view],.landmark[data-view]').forEach(el=>setEmphasis(el,el.dataset.view===which));
+   setEmphasis(armButton,target.open);
+   if(armButton){
+    armButton.title=target.open?t('收起双鳍','Fold flippers'):t('展开双鳍','Spread flippers');
+    armButton.setAttribute('aria-label',armButton.title);
+    $('span',armButton).textContent=target.open?t('收鳍','Fold'):t('展鳍','Spread');
+   }
  }
- const framing=engine?.framing()||{crown:1,sole:-1};
- const centreY=-(framing.crown+framing.sole)/2;
- const modelHeight=framing.crown-framing.sole;
- const aspectRatio=()=>host.clientWidth/Math.max(1,host.clientHeight);
- const fitSubject=a=>Math.min(.755,a*.75*cm/scale.orbitWidth(bird));
  function mode(isPhoto){
-  photoMode=isPhoto;
-  view.classList.toggle('portrait-view',isPhoto);
-  view.classList.toggle('height-locked',lifeSize);
-  lock.setAttribute('aria-pressed',lifeSize);
-  lock.title=lifeSize?t('恢复单只近看','Return to close view'):t('固定厘米尺，换一只也能比身高','Keep the same ruler between species');
-  lock.setAttribute('aria-label',lock.title+' · '+stature(bird));
-  const help=$('.model-caption');
-  help.textContent=lifeSize?t('身高尺已固定 · 换一种比身高','Fixed scale · Change species to compare'):photoMode?t('写实图 · 拖动进入 3D','Portrait · Drag for 3D'):t('拖动旋转 · 滚轮或双指缩放','Drag to turn · Scroll or pinch to zoom');
+   photoMode=isPhoto;
+   view.classList.toggle('portrait-view',isPhoto);
+   view.classList.toggle('height-locked',lifeSize);
+   setEmphasis(lock,lifeSize);
+   lock.title=lifeSize?t('恢复单只近看','Return to close view'):t('固定厘米尺，换一只也能比身高','Keep the scale between species');
+   lock.setAttribute('aria-label',lock.title+' · '+stature(bird));
+   status.textContent=photoMode?t('AI 原画 · 拖动看模型','AI artwork · Drag for 3D'):fallback?t('36 帧转台 · 拖动换角度','36 views · Drag to turn'):!ready?t('正在载入立体模型…','Loading the 3D model…'):lifeSize?t('同尺已固定 · 换一种比身高','Scale locked · Change species to compare'):t('拖动旋转 · 滚轮或双指缩放','Drag to turn · Scroll or pinch to zoom');
  }
- mode(true);
+ function setSpin(v){
+   spin=v;setEmphasis(spinButton,v);
+   spinButton.setAttribute('aria-label',v?t('暂停','Pause'):t('旋转','Rotate'));
+   spinButton.innerHTML=I(v?'pause':'play',14)+'<span>'+(v?t('暂停','Pause'):t('旋转','Rotate'))+'</span>';tick()
+ }
+ function setPan(v){pan=v;host.classList.toggle('panning',pan);setEmphasis($('[data-do="model:pan"]'),pan)}
+ function closeUp(which){
+   if(!frame?.[which])return;
+   const {yaw,pitch,width,height,ax,ay,az}=frame[which];
+   const split=compare&&!matchMedia('(max-width:540px) and (orientation:portrait)').matches;
+   // Stacked field photos leave the camera tools on the right. Reserve
+   // the same space as the single-bird view so they never cover the bill.
+   const free=fitRatio()*(split?.89:host.clientWidth<410?.737:.79);
+   const span=Math.min(3.7,free*2/(width+.025),1.41/(height+.024));
+   const delta=Math.round((target.yaw-yaw)/(Math.PI*2));
+   target={...rest(),yaw:yaw+delta*2*Math.PI,pitch,ax,ay,az,x:split?0:-(host.clientWidth<410?.105:.065)*fitRatio()/span,zoom:span/baseFit()};
+ }
+ function baseFit(){
+   // Fit a full orbit, including an extended wing or a long brush tail.
+   const radius=frame?.radius||scale.orbitWidth(bird)/cm;
+   const room=compare?.91:host.clientWidth<500?.79:.84;
+   const headroom=host.clientHeight<360?.743:.787;
+   return Math.min(headroom,room*fitRatio()/Math.max(.40,radius));
+ }
+ const clampZoom=q=>clamp(q,.54,4.1/baseFit());
+ function zoom(ratio){lifeSize=false;mode(photoMode);focus=null;target.zoom=clampZoom(target.zoom*ratio);tick()}
  function paint(ts){
    raf=0;if(dead||!host.isConnected)return;
-   const dt=last?clamp((ts-last)/1000,.003,.05):.016;last=ts;
-   if(spin)target.yaw+=dt*.49;
-   let animate=false;const tween=reduceMotion.matches?1:1-Math.exp(-dt*16);
-   for(const k of Object.keys(target)){const dif=target[k]-now[k];if(Math.abs(dif)>.0002){now[k]+=dif*tween;animate=true}else now[k]=target[k]}
-   // The same on-screen height applies to the booth cutout, WebGL
-   // specimen and low-power turntable, including on first drag.
-   const aspect=aspectRatio(),full=fitSubject(aspect);
-   const fitted=full+(Math.min(.735,aspect*.507)-full)*now.open;
-   const common=Math.min(.745,aspect*.963),base=common*.5;
-   const span=lifeSize?common*cm/120:fitted*now.zoom/originZoom;
-   const zoom=span*2.272/modelHeight;
-   const dx=lifeSize?0:now.x*host.clientHeight*zoom/2.272;
-   const dy=lifeSize?0:-now.y*host.clientHeight*zoom/2.272;
+   const dt=last?clamp((ts-last)/1000,.003,.055):.016;last=ts;
+   if(spin)target.yaw+=dt*.41;
+   const tween=reduceMotion.matches?1:1-Math.exp(-dt*14);
+   let animate=false;
+   for(const k of Object.keys(target)){
+     const dif=target[k]-now[k];
+     if(Math.abs(dif)>.0002){now[k]+=dif*tween;animate=true}else now[k]=target[k];
+   }
+   const aspect=fitRatio(),fit=baseFit(),common=Math.min(.743,aspect*.818);
+   const clear=compare?.89:host.clientWidth<500?.746:.821;
+   const openFit=Math.min(.725,aspect*clear/Math.max(.5,frame?.openRadius||1.44));
+   const span=lifeSize?common*cm/120:((1-now.open)*fit+now.open*openFit)*now.zoom;
+   const base=common*.5;
+   const dx=lifeSize?0:now.x*host.clientHeight*span*.5;
+   const dy=lifeSize?0:-now.y*host.clientHeight*span*.5;
    host.style.setProperty('--ruler-h',common*100+'%');
-   const position=node=>{
-    node.style.height=span*100+'%';
-    node.style.bottom=(.5-(lifeSize?base:span/2))*100+'%';
-    node.style.transform='translate('+dx+'px,'+dy+'px)'
+   const position=(node,size=span)=>{
+     node.style.height=size*100+'%';
+     node.style.bottom=(.5-(lifeSize?base:size/2))*100+'%';
+     node.style.transform='translate('+dx+'px,'+dy+'px)';
    };
    if(photoMode)position(study);
-   if(engine)engine.draw({...now,y:now.y+centreY,zoom,span:lifeSize?span:0,base});
-   else{
-    position(stripHost);
-    scale.frame(strip,id,wrap(Math.round(now.yaw*18/Math.PI),36),false);
-    frameStyle(strip,now.yaw);
+   if(!photoMode&&ready&&!fallback)engine.draw({...now,zoom:span*1.136,span:lifeSize?span:0,base});
+   if(!photoMode&&fallback){
+     position(stripHost);
+     const k=wrap(Math.round(now.yaw*18/Math.PI),36);
+     scale.frame(strip,id,k,true);frameStyle(strip,now.yaw);
    }
-   host.classList.add('ready');
-   if((animate||spin)&&!document.hidden)tick()
+   const close=now.ay>.16||(span>.98&&Math.abs(now.pitch)<1.12);
+   if(view.classList.contains('near')!==close)view.classList.toggle('near',close);
+   const grounded=ready&&!photoMode&&!focus&&!close&&span<.96&&Math.abs(now.pitch)<.43&&Math.abs(now.y)<.05;
+   const shadow=$('.foot-contact',host);
+   shadow.hidden=!grounded;
+   if(grounded){
+     const [x,y,z]=frame.ground;
+     const a=Math.cos(now.yaw),b=Math.sin(now.yaw),rotZ=z*a-x*b;
+     const foot=x*a+z*b,level=y*Math.cos(now.pitch)-rotZ*Math.sin(now.pitch);
+     shadow.style.bottom=(.5+(lifeSize?-base:(level+now.y)*span/2))*100+'%';
+     shadow.style.width=(.475*span*host.clientHeight)+'px';
+     shadow.style.opacity=String(.96*(1-Math.abs(now.pitch)/.43));
+     shadow.style.marginLeft=dx+foot*span*.5*host.clientHeight+'px';
+   }
+   if(ready||fallback||photoMode)host.classList.add('ready');
+   if((animate||spin)&&!document.hidden)tick();
  }
- const tick=()=>{if(!raf&&!dead)raf=requestAnimationFrame(paint)};
- const resize=()=>{if(engine)engine.resize(host.clientWidth,host.clientHeight);tick()};
- const obs=new ResizeObserver(resize);obs.observe(host);resize();
- const spinButton=$('[data-do="model:spin"]');
- function setSpin(v){
-   spin=v;spinButton.setAttribute('aria-pressed',v);spinButton.setAttribute('aria-label',v?t('暂停','Pause'):t('旋转','Rotate'));
-   spinButton.innerHTML=I(v?'pause':'play',14)+'<span>'+(v?t('暂停','Pause'):t('旋转','Rotate'))+'</span>';tick();
+ function tick(){if(!raf&&!dead)raf=requestAnimationFrame(paint)}
+ function resize(){
+   if(engine&&!fallback)engine.resize(host.clientWidth,host.clientHeight);
+   if(focus)closeUp(focus);tick();
  }
- function active(which=''){
-   $$('#views button[data-view]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.view===which));
+ function panel(){
+   const img=bird.pics[photoIndex];
+   phoneRef.innerHTML=`<a class="match-still" href="#photo/${id}/${photoIndex+1}" aria-label="${esc(t('放大实拍','Open field photo'))}">${pic(img,false,captionFor(bird,photoIndex),'eager')}</a>
+    <div class="compare-credit">${credit(img)}</div>
+    <button class="btn glass" data-do="model:otherPhoto" aria-label="${t('切换实拍','Switch photo')}">${I('swap',14)} ${photoIndex+1} / 2</button>`;
  }
- function unlock(){
-  if(!lifeSize)return;
-  lifeSize=false;mode(photoMode)
+ function compareMode(){
+   compare=!compare;view.classList.toggle('matching',compare);
+   phoneRef.hidden=!compare;
+   if(compare)panel();
+   const btn=$('[data-do="model:match"]');
+   setEmphasis(btn,compare);
+   btn.innerHTML=I(compare?'close':'camera',16)+'<span>'+(compare?t('收起实拍','Close photo'):t('实拍对照','Field photo'))+'</span>';
+   resize()
  }
- function zoom(ratio){unlock();target.zoom=clamp(target.zoom*ratio,.56,3.9);tick()}
- function setPan(v){pan=v;host.classList.toggle('panning',pan);$('[data-do="model:pan"]').setAttribute('aria-pressed',pan)}
  function control(key){
-  if(key==='plus')return zoom(1.22);
-  if(key==='minus')return zoom(1/1.22);
-  if(key==='scale'){
-   lifeSize=!lifeSize;setPan(false);
-   const yaw=target.yaw;target={...rest(),yaw};now={...target};
-   $('[data-do="model:spread"]').setAttribute('aria-pressed','false');
-   mode(photoMode);active(photoMode?'portrait':'');tick();return
-  }
-  if(key==='pan'){unlock();setPan(!pan);tick();return}
-  if(['head','above','spread','reset'].includes(key))unlock();
-  mode(key==='portrait'||key==='reset');
-  if(key==='spin'){active();return setSpin(!spin)}
-  if(key==='spread'){setPan(false);setSpin(false);target.open=target.open?0:1;$('[data-do="model:spread"]').setAttribute('aria-pressed',!!target.open);target.x=target.y=0;target.zoom=.9;target.yaw=0;target.pitch=.08;active();tick();return}
-  setSpin(false);setPan(false);
-  if(key==='head'||key==='above'){
-   const overhead=key==='above';
-   const {yaw,pitch,x,y,width,height}=framing[key]||{yaw:-1.12,pitch:0,x:.107,y:-.748,width:.82,height:.565};
-   const aspect=aspectRatio(),projection=Math.min(overhead?1.67:2.51,.757*2.272*aspect/width,.69*2.272/height);
-   const turns=Math.round((target.yaw-yaw)/(2*Math.PI));
-   target={...rest(),pitch,yaw:yaw+turns*2*Math.PI,x,y:y-centreY,zoom:Math.min(3.9,originZoom*projection*modelHeight/(fitSubject(aspect)*2.272))}
-  }
-  else{
-   const dist=target.yaw;target=rest();
-   if(key==='front')target.yaw=0;
-   if(key==='side')target.yaw=-Math.PI/2;
-   if(key==='back')target.yaw=Math.PI;
-   target.yaw+=Math.PI*2*Math.round((dist-target.yaw)/(2*Math.PI));
-   if(photoMode)now={...target}
-  }
-  $('[data-do="model:spread"]').setAttribute('aria-pressed','false');
-  active(key==='reset'?'portrait':key);tick();
- }
- gestures(host,{
-  start(){setSpin(false)},
-  move(x,y,shift){
-   if(shift||pan){unlock();const k=modelHeight*originZoom/(host.clientHeight*fitSubject(aspectRatio())*now.zoom);target.x=clamp(target.x+x*k,-1.35,1.35);target.y=clamp(target.y-y*k,-1.15,1.15)}
-   else{
-    if(photoMode)mode(false);
-    active();target.yaw+=x*4.6/Math.max(260,host.clientWidth);
-    if(!lifeSize)target.pitch=clamp(target.pitch+y*.006,-1.32,1.46)
+   if(key==='match')return compareMode();
+   if(key==='otherPhoto'){photoIndex=1-photoIndex;panel();$('[data-do="model:otherPhoto"]').focus({preventScroll:true});return}
+   if(key==='plus'||key==='minus')return zoom(key==='plus'?1.23:1/1.23);
+   if(key==='pan'){lifeSize=false;mode(photoMode);setPan(!pan);tick();return}
+   if(key==='spin'){
+     mode(false);active();focus=null;
+     if(!spin){target.x=target.y=target.ax=target.ay=target.az=0;target.zoom=1;target.pitch=.045}
+     return setSpin(!spin)
    }
-   tick()
-  },zoom
+   if(key==='scale'){
+     lifeSize=!lifeSize;focus=null;setPan(false);setSpin(false);
+     target={...rest(),yaw:target.yaw,pitch:0};now={...target};
+     mode(photoMode);active(photoMode?'portrait':'');tick();return;
+   }
+   if(key==='spread'&&!ready)return;
+   if(['head','above','spread','reset'].includes(key))lifeSize=false;
+   if(key==='reset')key='natural';
+   if(fallback&&key==='above')key='front';
+   const old=target,dist=old.yaw;
+   focus=(key==='head'||key==='above')?key:null;
+   mode(key==='portrait');setSpin(false);setPan(false);
+   target=rest();
+   if(key==='front'||key==='spread')target.yaw=0;
+   if(key==='side'||key==='far')target.yaw=(key==='far'?-1:1)*(window.Flock?.sideYaw?.(id)??-Math.PI/2);
+   if(key==='back')target.yaw=Math.PI;
+   if(key==='spread'){
+     if(fallback)return;
+     target.open=old.open?0:1;
+     target.pitch=.081;
+     if(!target.open)key='front';
+   }
+   if(focus&&frame)closeUp(focus);
+   if(focus&&fallback){
+     target.yaw=window.Flock?.sideYaw?.(id)??-Math.PI/2;
+     target.y=-.685;target.zoom=Math.min(2.01/baseFit(),3);
+   }
+   target.yaw+=Math.PI*2*Math.round((dist-target.yaw)/(2*Math.PI));
+   if(photoMode)now={...target};
+   active(key);tick();
+ }
+ function useStrip(){
+   if(dead||fallback)return;
+   if(engine){engine.canvas.remove();engine.cancel()}
+   fallback=true;ready=false;
+   stripHost=document.createElement('span');stripHost.className='study-sequence measured';
+   strip=document.createElement('span');strip.className='turntable model-strip';
+   stripHost.append(strip);host.append(stripHost);
+   const preview=new Image();
+   preview.onload=()=>{
+     if(dead)return;
+     strip.style.backgroundImage='url('+preview.src+')';poster.hidden=true;tick();
+   };
+   preview.onerror=()=>{
+     if(dead)return;
+     status.textContent=t('转台暂不可用，显示模型图版','Turntable unavailable · Static plate');
+     for(const b of $$('#views button:not([data-view="portrait"]),.vertical button,.landmark',view.parentElement))b.disabled=true;
+   };
+   preview.src=asset('angles/'+id+'.webp');
+   armButton.hidden=true;$('[data-do="model:above"]').hidden=true;
+   $$('[data-view="above"]').forEach(el=>el.hidden=true);
+   view.dataset.mode='turntable';host.setAttribute('aria-busy','false');
+   if(selected==='above'||selected==='head'||target.open)control(selected==='head'?'head':'natural');
+   mode(photoMode);tick();
+ }
+ function lost(e){e.preventDefault();rendererFailed=true;sharedRenderer=null;useStrip()}
+ const obs=new ResizeObserver(resize);obs.observe(host);
+ armButton.disabled=true;mode(false);active('natural');resize();
+ if(engine){
+   host.append(engine.canvas);engine.canvas.removeAttribute('style');
+   engine.canvas.setAttribute('aria-hidden','true');
+   engine.canvas.addEventListener('webglcontextlost',lost);
+   engine.use(id).then(info=>{
+    if(dead||fallback)return;
+    frame=info;ready=true;armButton.disabled=false;
+    view.dataset.mode='webgl';host.setAttribute('aria-busy','false');poster.hidden=true;
+    mode(photoMode);resize();
+    if(focus)now={...target};
+    if(extra==='spread'&&selected==='natural')control('spread');
+   }).catch(err=>{if(!dead&&err.name!=='AbortError')useStrip()});
+ }else useStrip();
+ gestures(host,{
+   start(){setSpin(false);},
+   move(x,y,shift){
+    focus=null;
+    if(shift||pan){
+     lifeSize=false;mode(photoMode);const k=2/(host.clientHeight*baseFit()*now.zoom);
+     target.x=clamp(target.x+x*k,-1.35,1.35);target.y=clamp(target.y-y*k,-1.15,1.15);
+    }else{
+     if(photoMode)mode(false);active();target.yaw+=x*4.65/Math.max(200,host.clientWidth);
+     if(!lifeSize&&!fallback)target.pitch=clamp(target.pitch+y*.006,-1.34,1.51);
+    }
+    tick();
+   },zoom
  });
  const key=e=>{
   if(modal.open||e.metaKey||e.altKey||e.ctrlKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
   if(['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(e.key)){
-   e.preventDefault();setSpin(false);active();if(photoMode)mode(false);
+   e.preventDefault();setSpin(false);active();focus=null;if(photoMode)mode(false);
    if(e.key==='ArrowLeft')target.yaw-=.234;if(e.key==='ArrowRight')target.yaw+=.234;
-   if(e.key==='ArrowUp'||e.key==='ArrowDown'){unlock();target.pitch=clamp(target.pitch+(e.key==='ArrowUp'?.19:-.19),-1.3,1.45)}
+   if(!fallback&&(e.key==='ArrowUp'||e.key==='ArrowDown')){lifeSize=false;mode(false);target.pitch=clamp(target.pitch+(e.key==='ArrowUp'?.19:-.19),-1.3,1.45)}
    tick();
   }
-  if(e.key==='='||e.key==='+')control('plus');if(e.key==='-')control('minus');if(e.key==='0')control('reset')
+  if(e.key==='='||e.key==='+')control('plus');if(e.key==='-')control('minus');if(e.key==='0')control('reset');
  };
  document.addEventListener('keydown',key);
  document.addEventListener('visibilitychange',tick);
  sceneControl=control;
- return ()=>{dead=true;cancelAnimationFrame(raf);obs.disconnect();document.removeEventListener('keydown',key);document.removeEventListener('visibilitychange',tick);sceneControl=null;if(engine)engine.canvas.remove()};
+ if(['head','back','above','side','far','front','portrait','match'].includes(extra))control(extra);
+ return ()=>{
+   dead=true;cancelAnimationFrame(raf);obs.disconnect();document.removeEventListener('keydown',key);document.removeEventListener('visibilitychange',tick);
+   sceneControl=null;
+   if(engine){engine.canvas.removeEventListener('webglcontextlost',lost);engine.canvas.remove();engine.cancel()}
+ };
 }
 
 // Each portrait retains the species as the reader moves between media.
 const textOf=b=>log.lang==='en'&&b.text?b.text:b;
 const sourceNames={'BirdLife 物种档案':'BirdLife factsheet','澳大利亚南极计划':'Australian Antarctic Program','IUCN 2026 年公告':'IUCN release, 2026','新西兰鸟类在线图鉴':'New Zealand Birds Online','《科学》睡眠研究':'Science · Sleep study','菲利普岛自然公园':'Phillip Island Nature Parks','IUCN 企鹅专家组':'IUCN Penguin Specialist Group','《动物行为》个体识别研究':'Animal Behaviour · Recognition','加拉帕戈斯保护信托':'Galápagos Conservation Trust','芝加哥大学':'University of Chicago','全球企鹅学会':'Global Penguin Society','PLOS ONE 繁殖研究':'PLOS ONE · Breeding','BirdLife 2026 评估决定':'BirdLife 2026 decisions','BirdLife 评估说明':'BirdLife assessment'};
-const sourceLinks=b=>b.sources.map((s,i)=>ext(s,t(b.sourceTitles[i],sourceNames[b.sourceTitles[i]]||b.sourceTitles[i]))).join('')+(scale.shared(b)?ext(scale.groupRef,t('身高参考 · ASOC','Height · ASOC')):'');
+const sourceLinks=b=>ext(evidence.forBird(b).doi,'IUCN · '+b.assessment+' (DOI)')+b.sources.map((s,i)=>ext(s,t(b.sourceTitles[i],sourceNames[b.sourceTitles[i]]||b.sourceTitles[i]))).join('')+(scale.shared(b)?ext(scale.groupRef,t('身高参考 · ASOC','Height · ASOC')):'');
 const credit=p=>`<span class="credit">© ${ext(p.url,esc(p.author.replace(/^©\s*/,'')))} · ${ext(p.licenseUrl,esc(p.license))}</span>`;
 const captionFor=(b,i)=>t(b.pics[i].caption,b.text?.captions[i]||b.en);
 const placeFor=id=>places.find(p=>p.ids.includes(id));
+const evidence=window.FieldEvidence;
+const photoRights=()=>t('网页照片按原作许可缩放并转换为 WebP，缩略图另有裁切。点击作者看原件，点击许可查看使用条件。','Photographs were resized and converted to WebP. Thumbnails are cropped. Select the photographer for the original and the licence for its terms.');
+const methodCopy=()=>t('以 PenguinTeo 公开的 AI 立绘为输入，使用 Tripo H3.5 生成三维网格，再校正朝向、比例、双鳍关节与材质。短羽贴合头颈和双鳍的生长方向，细纹写入颜色与法线贴图，眼、喙和脚分别保留光泽。羽片密度是视觉示意，背面和遮挡处为推算形态。野外照片用于辨认对照，模型不代表某一只实测个体。','Tripo H3.5 reconstructed the mesh from PenguinTeo’s AI illustration. Orientation, scale, flipper joints and materials were adjusted for the atlas. Short contour feathers follow the body and flippers. The colour and normal maps carry fine feather textures. The eyes, bill and feet retain their sheen. Feather density is illustrative and hidden surfaces are inferred. The field images are references for identification. The model depicts an illustrative adult.');
+function cite(b,key,label){
+ return pill(label,'evidence:'+b.slug+':'+key,'','cite-link','aria-haspopup="dialog" aria-label="'+esc(t('查看出处 · ','Sources · ')+label)+'"');
+}
+function citeList(b,urls){
+ const e=evidence.forBird(b);
+ return [...new Set(urls)].map(url=>{
+  const extra=e.extra.find(a=>a[0]===url);
+  const title=b.sourceTitles[b.sources.indexOf(url)];
+  const label=extra?t(extra[1],extra[2]):
+    url===e.paperDoi?t('研究论文 · DOI','Research paper · DOI'):url===e.doi?'IUCN · '+b.assessment+' (DOI)':url===evidence.easternFact?t('BirdLife 物种档案','BirdLife factsheet'):
+    url===evidence.checklist?'AviList v2026':url===evidence.split?'Cornell Lab':
+    url===evidence.decision?t('BirdLife 2026.1 · 清单第 8–10 行','BirdLife 2026.1 · rows 8–10'):
+    url===scale.groupRef?t('南极与南大洋联盟','ASOC'):
+    url===e.reference?t('原始立绘 · GitHub','Source artwork · GitHub'):url===evidence.tripo?'Tripo H3.5':
+    url===evidence.feathers?t('澳大利亚南极计划 · 羽被','Australian Antarctic Program · plumage'):
+    url===evidence.emperorStudy?t('帝企鹅羽被研究 · 2015','Emperor plumage study · 2015'):
+    url===evidence.upstream?'PenguinTeo / penguin-atlas':t(title,sourceNames[title]||title);
+  return ext(url,esc(label||new URL(url).hostname));
+ }).join('');
+}
+function evidenceGroup(b,first){
+ const data=evidence.forBird(b),d=textOf(b);
+ const shared=scale.shared(b);
+ const rows=[
+  ['appearance',t('识别特征','Field marks'),d.marks.join(t('。',' '))+t('。',''),data.appearance],
+  ['metrics',t('成鸟尺寸','Adult measurements'),sizeLabel(b)+' '+b.height+' cm　·　'+t('体重','Mass')+' '+b.weight+' kg',data.metrics],
+  ['scale',t('模型比例','Model scale'),t('参考身高 ','Reference height ')+stature(b)+(shared?t('。东、西跳岩企鹅共用合并统计的 45–55 cm，按中点绘制。物种尺寸一栏列的是体长。',' · The two southern rockhoppers share the 45–55 cm group height. Body length is recorded separately.'):t('。身高有范围时取中点，四舍五入至厘米。姿态和个体会影响实际高度。',' · Ranges use a midpoint rounded to whole centimetres. Individual size and pose vary.')),[data.heightSource]],
+  ['ecology',t('分布与食物','Range & diet'),d.range+t('。',' ')+d.diet+t('。',''),data.ecology],
+  ['status',t('全球保护等级','Global Red List'),stat(b)+'　·　'+b.assessment+(d.statusNote?'<br>'+d.statusNote:'')+(data.note?'<br>'+t(...data.note):''),data.status],
+  ['notes',t('观察手记','Field notes'),d.fact+(data.paper?'<small class="paper-ref">'+esc(data.paper)+'</small>':''),data.notes],
+  ['model',t('模型来源','3D credits'),methodCopy()+(data.changes?'<br>'+t(...data.changes):''),[data.reference,evidence.tripo,evidence.upstream,evidence.feathers,evidence.emperorStudy]],
+  ['taxonomy',t('学名与分类','Taxonomy'),'<i>'+b.scientific+'</i>'+(shared?t('　东、西跳岩企鹅分列。',' · Eastern and Western Rockhoppers are listed separately.'):''),shared?[evidence.checklist,evidence.split]:[evidence.checklist]]
+ ];
+ if(first){const n=rows.findIndex(row=>row[0]===first);if(n>0)rows.unshift(rows.splice(n,1)[0])}
+ return rows.map(([key,title,body,urls])=>`<section class="evidence-row" data-claim="${key}"><h3>${title}</h3><div><p>${body}</p><div class="links">${citeList(b,urls)}</div></div></section>`).join('');
+}
+function pictureSources(b){
+ return `<section class="rights"><h3>${t('野外照片 · 原件与许可','Field photographs & licences')}</h3>${b.pics.map((p,i)=>`<div class="source-photo"><a href="#photo/${b.slug}/${i+1}">${pic(p,true,captionFor(b,i))}</a><div>${ext(p.url,esc(p.title))}${credit(p)}</div></div>`).join('')}<p class="fineprint">${photoRights()}</p></section>`
+}
+function showEvidence(id,first){
+ const b=byId[id];if(!b)return;
+ dialog(`${dialogHeader(nameOf(b)+t(' · 资料出处',' · References'))}<div class="citations">${evidenceGroup(b,first)}${pictureSources(b)}<div class="evidence-end">${H('sources/'+id,t('在来源页打开','Open references page'),'book','btn full')}</div></div>`,'source-dialog');
+}
+function identification(b){
+ const data=evidence.forBird(b);
+ return `<div class="field-key"><div class="features">${data.views.map(([key,z,en])=>pill(t(z,en),'model:'+key,'focus','landmark','data-view="'+key+'" aria-pressed="false"')).join('')}</div>${cite(b,'appearance',t('识别依据','Field guide'))}</div>`
+}
+function speciesBibliography(b) {
+ main.innerHTML=`<div class="wrap sources species-bib">
+  <div class="detail-head"><div class="tools">${pill(t('返回','Back'),'back','prev','plain')}${H('sources',t('全部出处','All sources'),'book','plain')}</div>${selectField('cite-id',birds.map(x=>[x.slug,nameOf(x)]),b.slug)}</div>
+  <div class="bib-grid"><aside><span class="overline">${t('物种资料','SPECIES ACCOUNT')} · ${num(b.idx+1,3)}</span><h1>${nameOf(b)}</h1><i>${b.scientific}</i><a href="#model/${b.slug}">${plate(b.slug,'bib-plate','eager')}</a><div class="tools">${H('model/'+b.slug,t('查看模型','3D model'),'cube','btn primary')}${H('photo/'+b.slug,t('看实拍','Photos'),'camera')}</div></aside>
+  <div class="citations">${evidenceGroup(b)}${pictureSources(b)}</div></div></div>`;
+ const sel=$('#cite-id');sel.setAttribute('aria-label',t('切换物种出处','Change species'));sel.onchange=()=>navigate('sources/'+sel.value);
+}
+
 const profile=(b,interactive=true)=>{
+ const ref=(key,label)=>interactive?cite(b,key,label):label;
  const d=textOf(b),p=placeFor(b.slug);
  return `<dl class="stats">
- <div><dt>${sizeLabel(b)}</dt><dd>${b.height} cm</dd></div>
- <div><dt>${t('体重','Mass')}</dt><dd>${b.weight} kg</dd></div>
- <div><dt>${t('保护等级','IUCN status')}</dt><dd>${stat(b)}</dd></div>
- </dl>${scale.shared(b)?pill(t('参考身高 50 cm* · 查看依据','Height reference 50 cm* · Source'),'height-info','ruler','plain scale-note shared-reference'):''}${interactive?`<dl class="bio"><div><dt>${t('分布','Range')}</dt><dd>${d.range}</dd></div><div><dt>${t('食物','Diet')}</dt><dd>${d.diet}</dd></div><div><dt>${t('漫游','Tour')}</dt><dd>${H('walk/'+p.key+'/'+b.slug,titleOf(p),'pin','plain')}</dd></div></dl>`:''}`
+ <div><dt>${ref('metrics',sizeLabel(b))}</dt><dd>${b.height} cm</dd></div>
+ <div><dt>${ref('metrics',t('体重','Mass'))}</dt><dd>${b.weight} kg</dd></div>
+ <div><dt>${ref('status',t('保护等级','IUCN status'))}${interactive?' <small>'+b.assessment+'</small>':''}</dt><dd>${stat(b)}</dd></div>
+ </dl>${scale.shared(b)?pill(t('参考身高 50 cm* · 查看依据','Height reference 50 cm* · Source'),'height-info','ruler','plain scale-note shared-reference'):''}${interactive?`<dl class="bio"><div><dt>${ref('ecology',t('分布','Range'))}</dt><dd>${d.range}</dd></div><div><dt>${ref('ecology',t('食物','Diet'))}</dt><dd>${d.diet}</dd></div><div><dt>${t('漫游','Tour')}</dt><dd>${H('walk/'+p.key+'/'+b.slug,titleOf(p),'pin','plain')}</dd></div></dl>`:''}`
 };
 let medium=0,stageExpanded=false,focusBeforeExpand;
 function frameExpand(on=!stageExpanded){
@@ -598,17 +1047,22 @@ function detailModes(b){
  return `<div class="mediums">${[['model',t('3D 标本','3D'),'cube'],['photo',t('实拍','Photos'),'camera'],['plate',t('插画','Art'),'brush']].map(([k,v,i])=>`<a href="#${k}/${b.slug}" ${page===k?'aria-current="page"':''}>${I(i,16)}${v}</a>`).join('')}</div>`;
 }
 function renderModel(b){
- const views=[['portrait',t('写实','Portrait')],['natural','3D'],['front',t('正面','Front')],['side',t('侧面','Side')],['back',t('背面','Back')],['above',t('俯看','Above')],['head',t('头部','Head')]];
- return `<div class="model-chamber portrait-view" tabindex="-1" id="stage">
+ const views=[['natural',t('全身','3D')],['head',t('头部','Head')],['front',t('正面','Front')],['side',t('侧面','Side')],['back',t('背面','Back')],['above',t('俯看','Above')],['portrait',t('原画','Art')]];
+ return `<div class="model-chamber" tabindex="-1" id="stage" data-mode="loading">
  <div class="stage-top"><button type="button" class="stage-label height-lock" data-do="model:scale" aria-pressed="${lifeSize}">${I('ruler',16)}${t('同尺','Scale')}<span>${stature(b)}</span></button>
- <div class="tools">${H('photo/'+b.slug,`<span>${t('实拍对照','Field photo')}</span>`,'camera','btn glass')}${iconBtn('expand',t('放大浏览','Full view'),'expand','round glass')}</div></div>
+ <div class="tools">${pill('<span>'+t('展鳍','Spread')+'</span>','model:spread','waves','btn glass','aria-pressed="false"')}${pill('<span>'+t('实拍对照','Field photo')+'</span>','model:match','camera','btn glass','aria-pressed="false"')}${iconBtn('expand',t('放大浏览','Full view'),'expand','round glass')}</div></div>
  <div class="halo" aria-hidden="true"></div>
- <div id="render" tabindex="0" role="group" aria-label="${nameOf(b)} · ${t('拖动或按方向键旋转，滚轮或双指缩放','Drag or use arrows to rotate. Scroll or pinch to zoom.')}"><span class="study-rule" aria-hidden="true">${[0,30,60,90,120].map(n=>`<span style="bottom:${n/1.2}%"><b>${n}</b></span>`).join('')}</span><span class="measured study-bird" data-cm="${scale.cm(b)}">${boothImage(b)}</span></div>
+ <div id="render" tabindex="0" role="group" aria-busy="true" aria-label="${nameOf(b)} · ${t('拖动或按方向键旋转，滚轮或双指缩放','Drag or use arrows to rotate. Scroll or pinch to zoom.')}">
+ <span class="study-rule" aria-hidden="true">${[0,30,60,90,120].map(n=>`<span style="bottom:${n/1.2}%"><b>${n}</b></span>`).join('')}</span>
+ <span class="foot-contact" hidden></span>${plate(b.slug,'model-loading','eager')}
+ <span class="measured study-bird" data-cm="${scale.cm(b)}">${scale.art(b,asset,esc,nameOf(b))}</span></div>
+ <div class="match-panel" hidden></div>
  <div class="vertical">${iconBtn('plus',t('放大','Zoom in'),'model:plus','round glass')}${iconBtn('minus',t('缩小','Zoom out'),'model:minus','round glass')}${iconBtn('focus',t('拖动平移','Pan'),'model:pan','round glass','aria-pressed="false"')}${iconBtn('reset',t('复原','Reset'),'model:reset','round glass')}</div>
- <div class="stage-foot"><div id="views" class="segmented glass">${views.map(([v,s])=>pill(s,'model:'+v,'','plain','data-view="'+v+'" aria-pressed="'+(v==='portrait')+'"')).join('')}${pill(`<span>${t('旋转','Rotate')}</span>`,'model:spin','play','plain','aria-label="'+t('旋转','Rotate')+'" aria-pressed="false"')}</div></div></div>
+ <div class="stage-foot"><div id="views" class="segmented glass">${views.map(([v,s])=>pill(s,'model:'+v,'','plain','data-view="'+v+'" aria-pressed="'+(v==='natural')+'"')).join('')}${pill(`<span>${t('旋转','Rotate')}</span>`,'model:spin','play','plain','aria-label="'+t('旋转','Rotate')+'" aria-pressed="false"')}</div></div></div>
  <div class="stage-note"><span>${I('spin',17)} <span class="model-caption"></span></span>${pill(t('换一种','Change species'),'replace','grid','plain')}</div>
- <div class="media-disclaimer"><span>${t('写实图由 AI 创作，3D 模型展示成鸟形态。','AI portrait and illustrative 3D model of an adult.')}</span>${H('materials/'+b.slug,t('下载素材','Assets'),'download','plain')}</div>`
+ <div class="media-disclaimer"><span>${t('AI 立绘建模 · 成鸟示意','3D study from AI artwork')}　${cite(b,'model',t('模型来源','3D credits'))}</span>${H('materials/'+b.slug,t('下载素材','Assets'),'download','plain')}</div>`
 }
+
 function renderStill(b){
  const photograph=page==='photo',items=photograph?b.pics:showing(b);
  medium=wrap(medium,items.length);
@@ -630,26 +1084,33 @@ function changeStill(i){
 function detail(){
  const b=byId[arg],id=arg,d=textOf(b),model=page==='model',all=showing(b);
  recent(id);
- const peer=birds.filter(x=>x.slug!==id&&x.genus===b.genus)[0]||byId[id==='little'?'galapagos':'fiordland'];
+ const peer=byId[evidence.forBird(b).peer];
  const side=dir=>`<a class="round" aria-label="${dir<0?t('上一种','Previous species'):t('下一种','Next species')}" href="#${page}/${birds[wrap(b.idx+dir,birds.length)].slug}">${I(dir<0?'prev':'next')}</a>`;
  main.innerHTML=`<div class="wrap detail">
  <div class="detail-head"><div class="tools">${pill(`<span>${t('返回','Back')}</span>`,'back','prev','plain back','aria-label="'+t('返回','Back')+'"')}${detailModes(b)}</div><div class="tools"><span class="counter">${num(b.idx+1,3)} / 019</span>${side(-1)}${side(1)}</div></div>
  <div class="focus-grid"><section class="chamber">${model?renderModel(b):renderStill(b)}</section>
- <aside class="field-card"><div class="overline">${I('star',15)} ${t(b.genus,b.scientific.split(' ')[0])} <em></em> N° ${num(b.idx+1,3)}</div>
+ <aside class="field-card"><div class="overline">${I('star',15)} ${t(b.genus,b.scientific.split(' ')[0])} <em></em> N° ${num(b.idx+1,3)} ${H('sources/'+id,t('资料出处','References'),'book','plain bib-link')}</div>
  <h1>${nameOf(b)}</h1><div class="sci"><i>${b.scientific}</i>${iconBtn('sound',t('听英文名','Pronounce the English name'),'pronounce:'+id,'round')}</div>
  <div class="alias">${[t(b.en,b.name),...log.lang==='zh'?b.aliases:[]].join('　·　')}</div>
  <div class="diagnosis">${d.marks.join(t('。',' '))}${t('。','')}</div>
- <div class="tools field-tools">${pill(t('听讲解','Listen'),'read:'+id,'listen')}${bookButton(id)}${iconBtn('ruler',t('加入同尺对比','Compare'),'add-compare:'+id)}${iconBtn('note',t('记观察','Write a note'),'note:'+id,'round','aria-pressed="'+!!log.notes[id]+'"')}${model?pill(t('展开双鳍','Spread flippers'),'model:spread','waves','btn','aria-pressed="false"'):H('model/'+id,t('看 3D','3D view'),'cube')}</div>
+ ${model?identification(b):'<div class="field-key">'+cite(b,'appearance',t('识别依据','Field guide'))+'</div>'}
+ <div class="tools field-tools">${pill(t('听讲解','Listen'),'read:'+id,'listen')}${bookButton(id)}${iconBtn('ruler',t('加入同尺对比','Compare'),'add-compare:'+id)}${iconBtn('note',t('记观察','Write a note'),'note:'+id,'round','aria-pressed="'+!!log.notes[id]+'"')}${model?'':H('model/'+id,t('看 3D','3D view'),'cube')}</div>
  ${profile(b)}
  <div class="photo-links"><div class="strip">${H('photo/'+id,t('野外实拍','Field images'),'camera','plain')}<small>${t('2 张','2 photos')}</small></div>
  <div class="ref-pics">${b.pics.map((p,i)=>`<a href="#photo/${id}/${i+1}" aria-label="${captionFor(b,i)}">${pic(p,true,captionFor(b,i))}<span>${num(i+1)}</span></a>`).join('')}</div></div></aside></div>
- <section class="story"><div><span class="overline">${I('book',16)} ${t('观察手记','FIELD NOTES')}</span><h2>${d.factTitle}</h2><p>${d.fact}</p></div>
+ <section class="story"><div><span class="overline">${I('book',16)} ${t('观察手记','FIELD NOTES')}</span><h2>${d.factTitle}</h2><p>${d.fact}</p>${cite(b,'notes',t('手记出处','Sources for this note'))}</div>
  <div class="writenote"><div class="strip"><h3>${t('我的笔记','My notes')}</h3>${pill(log.notes[id]?t('编辑','Edit'):t('记一笔','Add note'),'note:'+id,'note','plain')}</div><p class="notecontent">${esc(log.notes[id]?.body||t('记下你观察到的特征，下次翻开图鉴还能读到。','Describe what stands out to you. Your note will be here next time.'))}</p></div></section>
  <section class="section gallery-more"><div class="strip"><h2>${t('画笔下的','Portraits of ')+nameOf(b)}</h2>${pill(t('全部插画','Full gallery'),'species-art:'+id,'brush','plain')}</div>
  <div class="detail-prints">${all.slice(0,5).map(a=>tile(a)).join('')}</div></section>
- <section class="further"><div><h3>${t('图版与来源','Sources & credits')}</h3><p>${t('IUCN 红色名录评估','IUCN Red List assessment')} · ${b.assessment}　${stat(b)}</p>${d.statusNote?`<p>${d.statusNote}</p>`:''}<div class="links">${sourceLinks(b)}</div></div>
+ <section class="further"><div><h3>${t('图版与来源','Sources & credits')}</h3><p>${t('IUCN 红色名录评估','IUCN Red List assessment')} · ${b.assessment}　${stat(b)}</p>${d.statusNote?`<p>${d.statusNote}</p>`:''}<div class="links">${H('sources/'+b.slug,t('分项出处','References by topic'),'book','plain')}${sourceLinks(b)}</div></div>
  <div class="pair">${boothImage(peer,'lazy')}<div><small>${t('放在一起看','Side by side')}</small><h3>${nameOf(peer)}</h3>${pill(t('同尺对比','Compare'),'pair:'+id+':'+peer.slug,'ruler','plain')}</div></div></section></div>`;
- if(model)dispose=bindModel(id);
+ if(model){
+   const chamber=$('.chamber'),stage=$('#stage');
+   stage.insertAdjacentHTML('afterbegin','<div class="polar-sky" aria-hidden="true"></div>');
+   chamber.insertAdjacentHTML('beforeend',polarControls());
+   const exit=bindModel(id),atmosphere=backdrop(chamber,true);
+   dispose=()=>{exit?.();atmosphere()};
+ }
  else bindSwipe($('#stage'),dir=>changeStill(medium+dir));
 }
 let reading='';
@@ -1028,18 +1489,23 @@ async function importJournal(file){
 }
 function sources(){
  const notes=[
- [t('为什么是 19 种？','Why 19 species?'),t('本图鉴按 AviList v2026 收录企鹅科现生 6 属 19 种。部分资料把东、西跳岩企鹅合为南跳岩企鹅，因而列为 18 种。全球保护等级参考 IUCN 红色名录和 BirdLife，标注对应评估年份。','This guide follows AviList v2026, with 19 species in six genera. Lists with 18 combine the Eastern and Western Rockhoppers. Global Red List categories follow IUCN and BirdLife, with assessment years on the species pages.'),
+ [t('为什么是 19 种？','Why 19 species?'),t('本图鉴按 AviList v2026 收录企鹅科现生 6 属 19 种。部分资料把东、西跳岩企鹅合为南跳岩企鹅，因而列为 18 种。全球保护等级参考 IUCN 红色名录和 BirdLife，年份采用名录的发布版本，记录与实地调查可能分属不同年份。','This guide follows AviList v2026, with 19 species in six genera. Lists with 18 combine the Eastern and Western Rockhoppers. Global Red List categories follow IUCN and BirdLife, with the year of the published Red List entry. Survey years may differ.'),
  [['https://www.avilist.org/checklist/v2026/','AviList v2026'],['https://www.birds.cornell.edu/clementschecklist/updates-and-corrections-october-2025','Cornell Lab of Ornithology'],['https://www.penguinsg.org/penguin-species','Penguin Specialist Group'],['https://forums.birdlife.org/wp-content/uploads/2026/02/Red_List_status_changes_2026.1.pdf','BirdLife 2026.1']]],
- [heightHint(),t('标本全图、标本室、同尺对比和导出的 3D 模型共用一套身高参考值。写实图与企鹅照相馆使用同一组 AI 创作的透明图，按轮廓最高点至脚底的距离等比缩放。17 种企鹅使用 Penguins International 的成鸟身高资料。区间值取中点，四舍五入至厘米。东、西跳岩企鹅借用南跳岩企鹅 45–55 cm 的合并范围，以 * 标注。体长保留在物种页。','The wall, cards, comparisons and 3D exports use the same reference heights. The AI portraits from the photo booth are scaled from foot to highest point. Heights for 17 species come from Penguins International. We round the midpoint of each range to a centimetre. The * marks species that share the Southern Rockhopper range of 45–55 cm. Body lengths are listed separately.'),
+ [heightHint(),t('标本全图、标本室、同尺对比和导出的 3D 模型共用一套身高参考值。模型图版与转台来自同一套三维网格，按轮廓最高点至脚底的距离等比缩放。17 种企鹅使用 Penguins International 的成鸟身高资料。区间值取中点，四舍五入至厘米。东、西跳岩企鹅借用南跳岩企鹅 45–55 cm 的合并范围，以 * 标注。体长保留在物种页。','The wall, cards, comparisons and 3D exports use the same reference heights. Plates and turntable frames use the same models, scaled from foot to highest point. Heights for 17 species come from Penguins International. We round the midpoint of each range to a centimetre. The * marks species that share the Southern Rockhopper range of 45–55 cm. Body lengths are listed separately.'),
  [[byId.emperor.sources[0],'Penguins International'],[scale.groupRef,t('南极与南大洋联盟','ASOC')]]],
- [t('照片、模型和画作','Photography, models and art'),t('野外照片来自维基共享资源，按下列许可使用。网页做了缩放、WebP 转码，缩略图局部裁切。各图沿用原作许可，转载时请保留署名、原图链接及相应许可。3D 标本由几何建模绘制，用于比较成鸟的外形和羽色。合影、插画与全景由 AI 生成。全家福和照相馆让生活在不同海域的企鹅出现在同一个镜头里。队形、体型比例和光影是艺术设定。实际分布与个体特征请以实拍和物种资料为准。','The field photographs are from Wikimedia Commons. Each is resized and converted to WebP, with framing for thumbnails. Each image retains its original licence. Please include the credits, source links and licences below. Procedural 3D models illustrate adult shapes and colours. The group portraits, art and panoramas are AI-generated. The portraits and photo booth bring together birds that live in different parts of the world. Staging, lighting and relative sizes are artistic choices. Use field photos and species accounts for identification and range.'),[]],
+ [t('十九种企鹅同框','The group portrait'),t('《谁按了快门？》使用 19 个独立模型合成。横图和方图分别调整了站位、镜头与遮挡，背景由 OpenAI 图像工具生成。场景是虚构的，点击任一只企鹅可查看对应物种的野外实拍和署名。','Who took the selfie? uses 19 separate 3D models. The square and landscape compositions have independent camera layouts. The empty bay was generated with OpenAI’s image tool. The gathering is fictional. Select a bird for real photographs and credits.'),[[evidence.upstream+'/tree/'+evidence.revision+'/atlas',t('立绘来源 · PenguinTeo','Original artwork · PenguinTeo')]]],
+ [t('字体','Typefaces'),t('中文版采用 Noto Sans SC，英文和数字采用 Plus Jakarta Sans。两款字体按 SIL 开源字体许可 1.1 使用，网页内嵌字形子集和完整许可。','Noto Sans SC and Plus Jakarta Sans are served as local subsets with the SIL Open Font License 1.1.'),[['https://github.com/google/fonts/tree/main/ofl/notosanssc','Noto Sans SC'],['https://github.com/google/fonts/tree/main/ofl/plusjakartasans','Plus Jakarta Sans']]],
+ [t('极地展厅','Polar exhibition'),t('晨光远景采用 PenguinTeo 的 AI 场景。水面波动、浮冰、光线与雪粒由浏览器实时绘制。展厅统一使用极地布景，物种的野外栖息地请看各自的分布资料与实拍。','The horizon uses an AI landscape by PenguinTeo. Water, ice, lighting and snow are rendered in real time. This shared display environment does not represent the range of every penguin. Refer to each species account for its habitat.'),[[evidence.upstream+'/blob/'+evidence.revision+'/atlas/reunion-iceblue.webp',t('晨光远景 · 原图','Sky plate · original')]]],
+ [t('模型制作','3D reconstruction'),methodCopy(),[[evidence.upstream,'PenguinTeo / penguin-atlas'],[evidence.tripo,'Tripo H3.5'],[evidence.feathers,t('澳大利亚南极计划 · 羽被','Australian Antarctic Program · plumage')],[evidence.emperorStudy,t('帝企鹅羽被研究 · 2015','Emperor plumage study · 2015')]]],
+ [t('照片与画作','Photography & art'),photoRights()+t(' 照片来自维基共享资源。除 3D 合影外，原图鉴的四幅场景合影、插画和全景均由 AI 生成。画中体型比例和地点为艺术设定。',' Photographs come from Wikimedia Commons. The other four group scenes, illustrations and panoramas are AI-generated. Sizes and settings are illustrative.'),[]],
  [t('关于企鹅大全','About Penguin Atlas'),t('交互参考「林息菌书」「森息虫书」等自然图鉴。本作独立制作。「切换」中的其他图鉴由原作者提供，在新标签页打开。笔记与收藏只在浏览器本地保存。','An independent work inspired by the linked Nature Atlas series. Other guides open at their original sites. Notes and bookmarks are stored in this browser.'),
  [['https://www.waytoagi.com/p/fungibook/#art',t('林息菌书','Understory')],['https://www.waytoagi.com/p/insectbook/',t('森息虫书','Forestbreath')],['https://www.waytoagi.com/p/spatial/fishbook/',t('鲸息鱼书','Whalebreath')]]]
  ];
  main.innerHTML=`<div class="wrap sources">${heading(t('企鹅大全','PENGUIN ATLAS'),t('图版与来源','Sources & credits'),'',pill(t('返回','Back'),'back','prev'),'book')}
+ <nav class="species-references" aria-label="${t('按物种查出处','References by species')}">${birds.map(b=>H('sources/'+b.slug,nameOf(b),'','plain')).join('')}</nav>
  ${notes.map(([title,body,urls])=>`<section class="source-line"><h2>${title}</h2><div><p>${body}</p><div class="links">${urls.map(([url,n])=>ext(url,n)).join('')}</div></div></section>`).join('')}
  <div class="section"><div class="strip"><h2>${t('物种资料和摄影署名','References and photo credits')}</h2><span class="metatext">19 / 38</span></div>
- ${birds.map(b=>`<section class="source-line"><div><h3>${contentLink(b.slug)}</h3><i>${b.scientific}</i></div>
+ ${birds.map(b=>`<section class="source-line"><div><h3>${contentLink(b.slug)}</h3><i>${b.scientific}</i><div class="links">${H('sources/'+b.slug,t('分项出处','References by topic'),'book','plain')}</div></div>
  <div><div class="links">${sourceLinks(b)}</div>${b.pics.map((p,i)=>`<div class="source-photo"><a href="#photo/${b.slug}/${i+1}">${pic(p,true,captionFor(b,i))}</a><div>${ext(p.url,esc(p.title))}${credit(p)}</div></div>`).join('')}</div></section>`).join('')}</div></div>`;
 }
 
@@ -1054,10 +1520,10 @@ let exporting=false;
 async function exportModel(id,btn){
  if(exporting)return;
  exporting=true;
- const initial=btn.innerHTML,b=byId[id];
+ const initial=btn.innerHTML;
  btn.disabled=true;btn.innerHTML=I('cube',17)+t('正在生成…','Preparing…');
  try{
-  const blob=await Flock.exportModel(id,{chinese:b.name,english:b.en,scientific:b.scientific,cm:scale.cm(b),measure:'Standing height',heightRange:scale.range(b),heightSource:scale.shared(b)?scale.groupRef:b.sources[0],pooled:scale.shared(b)});
+  const blob=await Flock.exportModel(id);
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
   a.href=url;a.download=id+'.glb';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
@@ -1071,9 +1537,9 @@ function materials(){
  <div class="detail-head"><div class="tools">${pill(t('返回','Back'),'back','prev','plain')}${pill(t('切换图鉴','Switch guides'),'switch','swap','plain')}</div>${selectField('asset-id',birds.map(x=>[x.slug,nameOf(x)]),id)}</div>
  <div class="shelf"><a href="#model/${id}" class="sample-cutout" title="${t('看 3D 标本','View model')}">${boothImage(b)}<span class="stage-label">${I('cube',17)}${t('观察 3D 标本','View 3D model')}</span></a>
  <div class="shelf-info"><span class="overline">${I('download',15)}${t('企鹅素材库','PENGUIN ASSETS')}</span><h1>${nameOf(b)}</h1><i>${b.scientific}</i>
- <p>${t('下载这只企鹅的透明底图，或把带纹理的 GLB 模型导入 Blender 等三维软件。','Save a transparent cutout or import a textured GLB model into a 3D editor such as Blender.')}</p>
+ <p>${t('GLB 内含短羽、纹理、双鳍骨骼、展鳍动画和资料出处，可导入 Blender 等三维软件。','The GLB includes short feather geometry, textures, a flipper rig, a spreading animation and embedded references. It can be opened in Blender.')}</p>
  <div class="tools">${pill(t('下载模型 · GLB','Model · GLB'),'export-model:'+id,'cube','btn primary')}${downloadLink('reunion/'+id+'.webp',id+'-portrait.webp',t('照相馆透明图','Booth cutout'))}${downloadLink('plates/'+id+'.webp',id+'-model.webp',t('模型透明图','Model cutout'))}</div>
- <small>${t('模型身高','Model height')} ${stature(b)}　${pill(heightHint(),'height-info','info','plain scale-note')}</small>
+ <small>${t('模型身高','Model height')} ${stature(b)}　${cite(b,'scale',t('比例依据','Scale'))}　${cite(b,'model',t('模型出处','Credits'))}</small>
  <div class="source-shelf"><strong>${t('野外照片原片','Original photographs')}</strong>${b.pics.map((p,i)=>`<p>${num(i+1)}　${credit(p)}</p>`).join('')}<small>${t('点击摄影师姓名前往原片页面，使用时请遵守标明的许可。','Open the original via the photographer’s name and follow the stated licence.')}</small></div></div></div>
  <section class="section"><div class="strip"><h2>${t('插画','Artwork')} · ${prints.length}</h2>${pill(t('进入插画馆','View gallery'),'species-art:'+id,'brush','plain')}</div><div class="detail-prints shelf-grid">${prints.map(a=>`<article><div class="artboard"><button class="artOpen" data-do="show-art:${a.id}">${picture(a)}</button></div>${downloadLink('art/'+a.id+'.webp',titleOf(a)+'.webp',titleOf(a),'download','plain')}</article>`).join('')}</div></section>
  <p class="fineprint">${I('info',15)}${t('插画由 AI 辅助创作。模型与插画仅用于展示，核对辨认特征请看野外照片。','Artwork is AI-assisted. For identification use field photographs and species accounts.')}</p>
@@ -1285,31 +1751,11 @@ birds.forEach((b,i)=>{
 
 // Four continuous landscapes. Each main figure has a separate keyboard and
 // touch target. Coordinates follow the source plate, including its full bleed.
-// The 19 face targets are measured on one continuous photograph, rear to front.
+// Two separate group shots with targets derived from the camera layout.
 // Each coordinate tuple stores the label anchor and the face hit rectangle.
 const reunion={id:'selfie',zh:'谁按了快门？',en:'Who took the selfie?',w:1816,h:866,start:50,
  alt:['冰湾里的十九种企鹅挤进同一张自拍。小蓝企鹅歪头凑近镜头，北跳岩企鹅从右下方伸出一只鳍。','Nineteen penguins huddle together beside a glacier. A little penguin peers at us while a northern rockhopper reaches towards the shutter.'],
- birds:[
-  ['gentoo',214,275,95,125,357,313],
-  ['yellow-eyed',464,204,358,77,560,245],
-  ['king',663,220,561,23,767,254],
-  ['emperor',915,207,768,0,1039,252],
-  ['magellanic',1136,54,1041,62,1245,267],
-  ['adelie',1346,96,1246,102,1478,274],
-  ['chinstrap',1608,101,1481,115,1737,272],
-  ['african',182,499,28,315,316,537],
-  ['macaroni',455,438,318,258,593,458],
-  ['royal',710,440,596,252,815,484],
-  ['snares',933,461,817,255,1050,475],
-  ['fiordland',1192,267,1054,275,1314,421],
-  ['erect-crested',1436,471,1316,275,1525,493],
-  ['humboldt',1648,437,1526,277,1794,458],
-  ['galapagos',201,754,0,545,338,798],
-  ['southern-rockhopper',482,725,339,464,644,812],
-  ['little',829,800,647,492,996,866],
-  ['northern-rockhopper',1148,731,997,428,1388,860],
-  ['eastern-rockhopper',1623,667,1390,465,1816,786]
- ]};
+ birds:Object.values(window.PenguinGroup.wide)};
 const portraits=[
  {id:'ice',zh:'浮冰初晓',en:'First light on ice',w:1851,start:43,
   alt:['薄曦里，帝企鹅俯身望着幼鸟。冰沿有企鹅正要扎入海里，水下的同伴从镜头前游过。','An emperor bends toward its chick while gentoos dive and swim on either side of the waterline.'],
@@ -1403,7 +1849,7 @@ function familyPortrait(scene,standalone){
  </div>
  <div class="group-nav wrap">
   <div class="scene-titles"><div>${all?I('grid',20):`<span class="roll-no">${num(idx+1)} <small>/ 05</small></span>`}<h1 id="sceneHeading">${name}</h1></div>
-   <span>${ids.length}${hero?t(' 种同框',' together'):t(' 种',' species')}<b>·</b>${t('AI 创作','AI art')}<b>·</b>${aid}</span></div>
+   <span>${ids.length}${hero?t(' 种同框',' together'):t(' 种',' species')}<b>·</b>${hero?t('3D 合影','3D portrait'):t('AI 创作','AI art')}<b>·</b>${aid}</span></div>
   ${controls}
   <div class="group-tools">
    ${pill(t('名字','Names'),'scene-names','eye','plain',`aria-pressed="${sceneLabels}" aria-label="${t('显示名字','Show names')}"`)}
@@ -1431,6 +1877,13 @@ function setupPortrait(sc){
   if(sc!==reunion)return;
   const square=smallScreen.matches&&wide(),photo=$('img',box),file=square?'reunion/square.webp':platePath(sc);
   frame.classList.toggle('square',square);
+  const layout=window.PenguinGroup[square?'square':'wide'];
+  const W=sc.w,H=square?W:sc.h;
+  photo.width=W;photo.height=H;
+  for(const el of nodes){
+    const [,cx,cy,x,y,r,b]=layout[el.dataset.bird];
+    el.style.cssText=`left:${x*100/W}%;top:${y*100/H}%;width:${(r-x)*100/W}%;height:${(b-y)*100/H}%;--x:${(cx-x)*100/(r-x)}%;--y:${(cy-y)*100/(b-y)}%`;
+  }
   if(photo.dataset.file!==file){
    photo.dataset.file=file;photo.src=asset(file);
    const link=$('.group-tools [download]');
@@ -1513,7 +1966,6 @@ function setupPortrait(sc){
  frameOps=action=>{
    if(action==='scene-names'){
     sceneLabels=!sceneLabels;cleanFrame=false;
-    if(sc===reunion&&smallScreen.matches)reunionZoom=sceneLabels;
    }
    if(action==='scene-dots'){cleanFrame=!cleanFrame;sceneLabels=false}
    if(action==='scene-fit'){
@@ -1534,7 +1986,7 @@ function movePortrait(step){
  const path=(page==='wall'?'wall/family/':'home/')+p.id;
  try{history.replaceState(history.state,'','#'+path)}catch{navigate(path);return}
  renderPage(true);
- if(window.scrollY>mast.offsetHeight+10)window.scrollTo({top:mast.offsetHeight,behavior:'instant'});
+ if(window.scrollY>10)window.scrollTo({top:0,behavior:'instant'});
  if(key&&key.startsWith('scene'))$('[data-do="'+key+'"]')?.focus({preventScroll:true});
 }
 
@@ -1562,7 +2014,7 @@ const scrolls=new Map();
 let entry=0,entryCounter=0;
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 function renderPage(refresh=false){
- const route=location.hash.slice(1)||'home';
+ const route=location.hash.slice(1)||'studio';
  const before=window.scrollY;
  if(currentRoute)scrolls.set(entry,before);
  const saved=history.state?.atlasEntry;
@@ -1578,7 +2030,7 @@ function renderPage(refresh=false){
  const lastPage=page;
  [page,arg='',extra='']=route.split('/');
  if(page==='wall'&&arg==='photos')arg='photo';
- if(page==='studio'&&arg==='3d')page='studio';
+ if(page==='studio'&&arg==='3d')arg='';
  if(page==='walk'){if(/^\d+$/.test(arg))arg=places[Number(arg)]?.key;if(!Object.hasOwn(byPlace,arg))arg='ice'}
  const profilePage=['photo','model','plate'].includes(page);
  if(profilePage||page==='materials'){
@@ -1590,7 +2042,7 @@ function renderPage(refresh=false){
  if(page==='art'&&arg&&Object.hasOwn(byId,arg))gf={kind:'all',style:'',bird:arg};
  mast.hidden=footer.hidden=page==='wall'||page==='walk';
  head();
- const nav=navItems().find(v=>v[0]===currentNav()),title=page==='materials'?nameOf(byId[arg])+t('素材',' assets'):profilePage?nameOf(byId[arg]):page==='walk'?titleOf(byPlace[arg]):nav?t(nav[1],nav[2]):t('图版与来源','Sources');
+ const nav=navItems().find(v=>v[0]===currentNav()),title=page==='sources'&&Object.hasOwn(byId,arg)?nameOf(byId[arg])+t('资料出处',' references'):page==='materials'?nameOf(byId[arg])+t('素材',' assets'):profilePage?nameOf(byId[arg]):page==='walk'?titleOf(byPlace[arg]):nav?t(nav[1],nav[2]):t('图版与来源','Sources');
  document.title=title+' · '+t('企鹅大全','Penguin Atlas');
  document.body.dataset.page=page;
  if(page!=='walk'&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});
@@ -1599,7 +2051,8 @@ function renderPage(refresh=false){
  case 'booth':
   dispose=window.PenguinBooth.mount({main,asset,t,I,esc,toast,dialog,dismiss,closeIcon,modal,reduceMotion,smallName,nameOf,byId,birds,back:()=>goBack('home')});
   break;
- case 'studio':case 'photos':catalog(page==='studio');break;
+ case 'studio':if(['all','head'].includes(arg))catalog(true);else exhibit();break;
+ case 'photos':catalog(false);break;
  case 'materials':materials();break;
  case 'habitats':habitats();break;
  case 'art':gallery();break;
@@ -1608,7 +2061,7 @@ function renderPage(refresh=false){
  case 'compare':compare();break;
  case 'quiz':if(quiz?.over&&lastPage!=='quiz'&&!returning&&!refresh)quiz=null;drawQuiz();break;
  case 'journal':journal();break;
- case 'sources':sources();break;
+ case 'sources':if(Object.hasOwn(byId,arg))speciesBibliography(byId[arg]);else sources();break;
  }
  if(!refresh&&lastPage)main.focus({preventScroll:true});
  window.scrollTo({top:restore,behavior:'instant'});
@@ -1663,6 +2116,7 @@ function action(cmd,btn){
  case 'feature':stopSpeech();featuredIndex=Number(v);return featured();
  case 'clan':category=v;return catalog(page==='studio');
  case 'catalog-reset':category='all';selectText=guard='';orderBy='order';return catalog(page==='studio');
+ case 'evidence':return showEvidence(v,id);
  case 'model':return sceneControl?.(v);
  case 'back':return goBack(page==='model'?'studio':page==='photo'?'photos':page==='plate'?'art':'home');
  case 'expand':return frameExpand();
@@ -1734,4 +2188,3 @@ window.addEventListener('hashchange',()=>renderPage());
 window.addEventListener('pagehide',stopSpeech);
 renderPage();
 })();
-

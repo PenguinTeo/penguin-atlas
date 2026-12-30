@@ -1,0 +1,6 @@
+# Optional. Model preparation and WOFF2 subsetting, tested on CPython 3.11.
+numpy==2.4.6
+scipy==1.17.1
+mapbox-earcut==2.1.0
+fonttools[woff]==4.69.1
+brotli==1.2.1

@@ -1,0 +1,11 @@
+node_modules/
+.qa/
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+tripo/
+master/
+normalized/
+*.cost.json
+*.task

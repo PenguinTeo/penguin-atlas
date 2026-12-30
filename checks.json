@@ -1,0 +1,5360 @@
+{
+  "views": [
+    "natural",
+    "front",
+    "side",
+    "back",
+    "far",
+    "head",
+    "above",
+    "spread"
+  ],
+  "profiles": [
+    "desktop",
+    "mobile",
+    "small",
+    "fallback"
+  ],
+  "httpRoutes": [
+    "home",
+    "wall/3d",
+    "studio",
+    "studio/all",
+    "studio/head",
+    "photos",
+    "photo/king/1",
+    "photo/king/2",
+    "art",
+    "habitats",
+    "walk/ice",
+    "compare",
+    "quiz",
+    "journal",
+    "booth",
+    "sources"
+  ],
+  "sourceRevision": "0881d7281775089571e569af44b3c2d37588315c",
+  "modelCount": 19,
+  "birds": {
+    "emperor": {
+      "views": {
+        "natural": {
+          "exactReimport": true,
+          "alphaIoU": 0.992185,
+          "meanRgbError": 9.37
+        },
+        "front": {
+          "exactReimport": true,
+          "alphaIoU": 0.992003,
+          "meanRgbError": 9.34
+        },
+        "side": {
+          "exactReimport": true,
+          "alphaIoU": 0.992894,
+          "meanRgbError": 11.45
+        },
+        "back": {
+          "exactReimport": true,
+          "alphaIoU": 0.993107,
+          "meanRgbError": 12.02
+        },
+        "far": {
+          "exactReimport": true,
+          "alphaIoU": 0.992605,
+          "meanRgbError": 9.88
+        },
+        "head": {
+          "exactReimport": true,
+          "alphaIoU": 0.992226,
+          "meanRgbError": 9.95
+        },
+        "above": {
+          "exactReimport": true,
+          "alphaIoU": 0.989033,
+          "meanRgbError": 8.76
+        },
+        "spread": {
+          "exactReimport": true,
+          "alphaIoU": 0.988697,
+          "meanRgbError": 9.32
+        }
+      },
+      "lowPower": {
+        "uniqueFrames": 36,
+        "minPaddingPx": 14,
+        "maxBoundDriftPx": 0
+      },
+      "web": {
+        "id": "emperor",
+        "kind": "web",
+        "bytes": 5695268,
+        "sha256": "8b50e9e6c5e7901c469c05b408734bd233104e58aacb2cff765b8087eeb614d5",
+        "faces": 121390,
+        "bodyFaces": 59994,
+        "featherGroups": 30698,
+        "vertices": 172132,
+        "bodyVertices": 49340,
+        "maps": [
+          [
+            "emperor Albedo",
+            2304,
+            2304
+          ],
+          [
+            "emperor Roughness",
+            1536,
+            1536
+          ],
+          [
+            "emperor Normal",
+            1280,
+            1280
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 120,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "UNSUPPORTED_EXTENSION",
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "master": {
+        "id": "emperor",
+        "kind": "master",
+        "bytes": 74309404,
+        "sha256": "d11210010ef8d7b236875d92a7d2b95038c84f37e69d91b616920f5705d20e97",
+        "faces": 995816,
+        "bodyFaces": 848566,
+        "featherGroups": 73625,
+        "vertices": 769639,
+        "bodyVertices": 475139,
+        "maps": [
+          [
+            "emperor Albedo",
+            8192,
+            8192
+          ],
+          [
+            "emperor Roughness",
+            3072,
+            3072
+          ],
+          [
+            "emperor Normal",
+            4096,
+            4096
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 120,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "downloaded": {
+        "id": "emperor",
+        "kind": "download",
+        "bytes": 9615644,
+        "sha256": "7ed7209ba5cd6c1fc7d42b505ffc3c8f56e509332c43abd00aa8b9fbe0a00753",
+        "faces": 121390,
+        "bodyFaces": 59994,
+        "featherGroups": 30698,
+        "vertices": 172132,
+        "bodyVertices": 49340,
+        "maps": [
+          [
+            "emperor Albedo",
+            2304,
+            2304
+          ],
+          [
+            "emperor Roughness",
+            1536,
+            1536
+          ],
+          [
+            "emperor Normal",
+            1280,
+            1280
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 120,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "motion": {
+        "id": "emperor",
+        "invalid": 0,
+        "plumage": {
+          "featherGroups": 30698,
+          "movingFlipperGroups": [
+            1589,
+            1530
+          ],
+          "bodyGroups": 27579
+        },
+        "vertices": 49340,
+        "affected": [
+          48369,
+          1064,
+          1014
+        ],
+        "anchors": 15281,
+        "weightSumError": 0,
+        "heightMm": 1199.492,
+        "heightErrorMm": 0.508,
+        "baseOffsetMm": 0.508,
+        "footDriftMm": 0,
+        "loopDriftMm": 0,
+        "wingTravelMm": [
+          403.407,
+          364.327
+        ],
+        "maxEdgeDeltaMm": 24.304,
+        "largeStretch": 0,
+        "edgesTested": 172686,
+        "spansMm": [
+          533.433,
+          709.128,
+          882.408,
+          1027.964,
+          1137.174,
+          1137.174,
+          1137.174,
+          882.408,
+          533.433
+        ],
+        "times": [
+          0,
+          0.2125,
+          0.425,
+          0.6375,
+          0.85,
+          1.075,
+          1.3,
+          1.725,
+          2.15
+        ],
+        "passed": true
+      },
+      "masterMotion": {
+        "id": "emperor",
+        "invalid": 0,
+        "plumage": {
+          "featherGroups": 73625,
+          "movingFlipperGroups": [
+            3845,
+            3462
+          ],
+          "bodyGroups": 66318
+        },
+        "vertices": 475139,
+        "affected": [
+          462611,
+          13421,
+          12335
+        ],
+        "anchors": 122583,
+        "weightSumError": 0,
+        "heightMm": 1200,
+        "heightErrorMm": 0,
+        "baseOffsetMm": 0,
+        "footDriftMm": 0,
+        "loopDriftMm": 0,
+        "wingTravelMm": [
+          403.451,
+          364.469
+        ],
+        "maxEdgeDeltaMm": 4.013,
+        "largeStretch": 0,
+        "edgesTested": 1559492,
+        "spansMm": [
+          533.771,
+          709.926,
+          882.47,
+          1028.471,
+          1138.075,
+          1138.075,
+          1138.075,
+          882.47,
+          533.771
+        ],
+        "times": [
+          0,
+          0.2125,
+          0.425,
+          0.6375,
+          0.85,
+          1.075,
+          1.3,
+          1.725,
+          2.15
+        ],
+        "passed": true
+      }
+    },
+    "king": {
+      "views": {
+        "natural": {
+          "exactReimport": true,
+          "alphaIoU": 0.992341,
+          "meanRgbError": 7.94
+        },
+        "front": {
+          "exactReimport": true,
+          "alphaIoU": 0.991464,
+          "meanRgbError": 8.07
+        },
+        "side": {
+          "exactReimport": true,
+          "alphaIoU": 0.99264,
+          "meanRgbError": 8.56
+        },
+        "back": {
+          "exactReimport": true,
+          "alphaIoU": 0.993814,
+          "meanRgbError": 7.26
+        },
+        "far": {
+          "exactReimport": true,
+          "alphaIoU": 0.992788,
+          "meanRgbError": 8.03
+        },
+        "head": {
+          "exactReimport": true,
+          "alphaIoU": 0.99287,
+          "meanRgbError": 9.7
+        },
+        "above": {
+          "exactReimport": true,
+          "alphaIoU": 0.990572,
+          "meanRgbError": 8.29
+        },
+        "spread": {
+          "exactReimport": true,
+          "alphaIoU": 0.989928,
+          "meanRgbError": 7.95
+        }
+      },
+      "lowPower": {
+        "uniqueFrames": 36,
+        "minPaddingPx": 14,
+        "maxBoundDriftPx": 0
+      },
+      "web": {
+        "id": "king",
+        "kind": "web",
+        "bytes": 4304092,
+        "sha256": "28d08d15862227600e09931b9e3c82e4b6034c03a899c4a46769b25fede93fae",
+        "faces": 103810,
+        "bodyFaces": 59998,
+        "featherGroups": 21906,
+        "vertices": 126033,
+        "bodyVertices": 38409,
+        "maps": [
+          [
+            "king Albedo",
+            2304,
+            2304
+          ],
+          [
+            "king Roughness",
+            1536,
+            1536
+          ],
+          [
+            "king Normal",
+            1280,
+            1280
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 90,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "UNSUPPORTED_EXTENSION",
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "master": {
+        "id": "king",
+        "kind": "master",
+        "bytes": 62244188,
+        "sha256": "7febd6bb97eb9a38ef3340d05dbaa3947963311f3efb1934cb430d010d1274ad",
+        "faces": 919026,
+        "bodyFaces": 816916,
+        "featherGroups": 51055,
+        "vertices": 629114,
+        "bodyVertices": 424894,
+        "maps": [
+          [
+            "king Albedo",
+            8192,
+            8192
+          ],
+          [
+            "king Roughness",
+            3072,
+            3072
+          ],
+          [
+            "king Normal",
+            4096,
+            4096
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 90,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "downloaded": {
+        "id": "king",
+        "kind": "download",
+        "bytes": 7262228,
+        "sha256": "8e0fbef2c297d19a2891c308d941c08bfd49ceb2359caba1e9666f073f5f9ec7",
+        "faces": 103810,
+        "bodyFaces": 59998,
+        "featherGroups": 21906,
+        "vertices": 126033,
+        "bodyVertices": 38409,
+        "maps": [
+          [
+            "king Albedo",
+            2304,
+            2304
+          ],
+          [
+            "king Roughness",
+            1536,
+            1536
+          ],
+          [
+            "king Normal",
+            1280,
+            1280
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 90,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "motion": {
+        "id": "king",
+        "invalid": 0,
+        "plumage": {
+          "featherGroups": 21906,
+          "movingFlipperGroups": [
+            1011,
+            1402
+          ],
+          "bodyGroups": 19493
+        },
+        "vertices": 38409,
+        "affected": [
+          35777,
+          1640,
+          2406
+        ],
+        "anchors": 8706,
+        "weightSumError": 0,
+        "heightMm": 899.961,
+        "heightErrorMm": 0.039,
+        "baseOffsetMm": 0,
+        "footDriftMm": 0,
+        "loopDriftMm": 0,
+        "wingTravelMm": [
+          181.584,
+          287.75
+        ],
+        "maxEdgeDeltaMm": 10.832,
+        "largeStretch": 0,
+        "edgesTested": 174198,
+        "spansMm": [
+          441.755,
+          544.838,
+          643.587,
+          727.11,
+          789.97,
+          789.97,
+          789.97,
+          643.587,
+          441.755
+        ],
+        "times": [
+          0,
+          0.2125,
+          0.425,
+          0.6375,
+          0.85,
+          1.075,
+          1.3,
+          1.725,
+          2.15
+        ],
+        "passed": true
+      },
+      "masterMotion": {
+        "id": "king",
+        "invalid": 0,
+        "plumage": {
+          "featherGroups": 51055,
+          "movingFlipperGroups": [
+            2454,
+            3188
+          ],
+          "bodyGroups": 45413
+        },
+        "vertices": 424894,
+        "affected": [
+          394276,
+          21324,
+          26472
+        ],
+        "anchors": 74957,
+        "weightSumError": 0,
+        "heightMm": 900,
+        "heightErrorMm": 0,
+        "baseOffsetMm": 0,
+        "footDriftMm": 0,
+        "loopDriftMm": 0,
+        "wingTravelMm": [
+          181.613,
+          287.98
+        ],
+        "maxEdgeDeltaMm": 2.253,
+        "largeStretch": 0,
+        "edgesTested": 1550044,
+        "spansMm": [
+          441.92,
+          545.073,
+          643.802,
+          727.231,
+          790.26,
+          790.26,
+          790.26,
+          643.802,
+          441.921
+        ],
+        "times": [
+          0,
+          0.2125,
+          0.425,
+          0.6375,
+          0.85,
+          1.075,
+          1.3,
+          1.725,
+          2.15
+        ],
+        "passed": true
+      }
+    },
+    "adelie": {
+      "views": {
+        "natural": {
+          "exactReimport": true,
+          "alphaIoU": 0.986563,
+          "meanRgbError": 9.52
+        },
+        "front": {
+          "exactReimport": true,
+          "alphaIoU": 0.987234,
+          "meanRgbError": 9.48
+        },
+        "side": {
+          "exactReimport": true,
+          "alphaIoU": 0.98816,
+          "meanRgbError": 9.47
+        },
+        "back": {
+          "exactReimport": true,
+          "alphaIoU": 0.988865,
+          "meanRgbError": 8.07
+        },
+        "far": {
+          "exactReimport": true,
+          "alphaIoU": 0.989045,
+          "meanRgbError": 8.53
+        },
+        "head": {
+          "exactReimport": true,
+          "alphaIoU": 0.993422,
+          "meanRgbError": 9.96
+        },
+        "above": {
+          "exactReimport": true,
+          "alphaIoU": 0.987094,
+          "meanRgbError": 8.07
+        },
+        "spread": {
+          "exactReimport": true,
+          "alphaIoU": 0.986083,
+          "meanRgbError": 9.51
+        }
+      },
+      "lowPower": {
+        "uniqueFrames": 36,
+        "minPaddingPx": 9,
+        "maxBoundDriftPx": 0
+      },
+      "web": {
+        "id": "adelie",
+        "kind": "web",
+        "bytes": 7820636,
+        "sha256": "5aed456cd29490a1aec823bac46012929c9d3e0764583ef683a8a759a9f5cecd",
+        "faces": 178558,
+        "bodyFaces": 59994,
+        "featherGroups": 59282,
+        "vertices": 288754,
+        "bodyVertices": 51626,
+        "maps": [
+          [
+            "adelie Albedo",
+            2304,
+            2304
+          ],
+          [
+            "adelie Roughness",
+            1536,
+            1536
+          ],
+          [
+            "adelie Normal",
+            1280,
+            1280
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 70,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "UNSUPPORTED_EXTENSION",
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "master": {
+        "id": "adelie",
+        "kind": "master",
+        "bytes": 91187028,
+        "sha256": "5dca6e968a238f6b9a419119f3a6f6bf33e27d07f3f7766308011b1fe7bb94d3",
+        "faces": 1146612,
+        "bodyFaces": 848498,
+        "featherGroups": 149057,
+        "vertices": 1082588,
+        "bodyVertices": 486360,
+        "maps": [
+          [
+            "adelie Albedo",
+            8192,
+            8192
+          ],
+          [
+            "adelie Roughness",
+            3072,
+            3072
+          ],
+          [
+            "adelie Normal",
+            4096,
+            4096
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 70,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "downloaded": {
+        "id": "adelie",
+        "kind": "download",
+        "bytes": 14507864,
+        "sha256": "562b6894db801cf6ff274f63284bd499204a60dc360fc0e715702ed8b7aa97b0",
+        "faces": 178558,
+        "bodyFaces": 59994,
+        "featherGroups": 59282,
+        "vertices": 288754,
+        "bodyVertices": 51626,
+        "maps": [
+          [
+            "adelie Albedo",
+            2304,
+            2304
+          ],
+          [
+            "adelie Roughness",
+            1536,
+            1536
+          ],
+          [
+            "adelie Normal",
+            1280,
+            1280
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 70,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "motion": {
+        "id": "adelie",
+        "invalid": 0,
+        "plumage": {
+          "featherGroups": 59282,
+          "movingFlipperGroups": [
+            1852,
+            1838
+          ],
+          "bodyGroups": 55592
+        },
+        "vertices": 51626,
+        "affected": [
+          50260,
+          1048,
+          1266
+        ],
+        "anchors": 2918,
+        "weightSumError": 0,
+        "heightMm": 699.901,
+        "heightErrorMm": 0.099,
+        "baseOffsetMm": 0.006,
+        "footDriftMm": 0,
+        "loopDriftMm": 0,
+        "wingTravelMm": [
+          87.728,
+          134.535
+        ],
+        "maxEdgeDeltaMm": 4.85,
+        "largeStretch": 0,
+        "edgesTested": 178304,
+        "spansMm": [
+          752.6,
+          781.46,
+          804.941,
+          822.716,
+          835.326,
+          835.326,
+          835.326,
+          804.941,
+          752.6
+        ],
+        "times": [
+          0,
+          0.2125,
+          0.425,
+          0.6375,
+          0.85,
+          1.075,
+          1.3,
+          1.725,
+          2.15
+        ],
+        "passed": true
+      },
+      "masterMotion": {
+        "id": "adelie",
+        "invalid": 0,
+        "plumage": {
+          "featherGroups": 149057,
+          "movingFlipperGroups": [
+            4456,
+            4504
+          ],
+          "bodyGroups": 140097
+        },
+        "vertices": 486360,
+        "affected": [
+          462640,
+          19894,
+          18502
+        ],
+        "anchors": 26205,
+        "weightSumError": 0,
+        "heightMm": 700,
+        "heightErrorMm": 0,
+        "baseOffsetMm": 0,
+        "footDriftMm": 0,
+        "loopDriftMm": 0,
+        "wingTravelMm": [
+          87.808,
+          134.697
+        ],
+        "maxEdgeDeltaMm": 0.879,
+        "largeStretch": 0,
+        "edgesTested": 2138560,
+        "spansMm": [
+          752.856,
+          781.558,
+          805.243,
+          823.502,
+          835.817,
+          835.817,
+          835.817,
+          805.243,
+          752.856
+        ],
+        "times": [
+          0,
+          0.2125,
+          0.425,
+          0.6375,
+          0.85,
+          1.075,
+          1.3,
+          1.725,
+          2.15
+        ],
+        "passed": true
+      }
+    },
+    "chinstrap": {
+      "views": {
+        "natural": {
+          "exactReimport": true,
+          "alphaIoU": 0.991179,
+          "meanRgbError": 9.35
+        },
+        "front": {
+          "exactReimport": true,
+          "alphaIoU": 0.9906,
+          "meanRgbError": 9.62
+        },
+        "side": {
+          "exactReimport": true,
+          "alphaIoU": 0.992515,
+          "meanRgbError": 7.49
+        },
+        "back": {
+          "exactReimport": true,
+          "alphaIoU": 0.993108,
+          "meanRgbError": 6.72
+        },
+        "far": {
+          "exactReimport": true,
+          "alphaIoU": 0.992305,
+          "meanRgbError": 7.23
+        },
+        "head": {
+          "exactReimport": true,
+          "alphaIoU": 0.993459,
+          "meanRgbError": 10.61
+        },
+        "above": {
+          "exactReimport": true,
+          "alphaIoU": 0.988377,
+          "meanRgbError": 7.6
+        },
+        "spread": {
+          "exactReimport": true,
+          "alphaIoU": 0.988793,
+          "meanRgbError": 9.65
+        }
+      },
+      "lowPower": {
+        "uniqueFrames": 36,
+        "minPaddingPx": 9,
+        "maxBoundDriftPx": 0
+      },
+      "web": {
+        "id": "chinstrap",
+        "kind": "web",
+        "bytes": 7046432,
+        "sha256": "7a24209e58ed2415188efdfa7f308e98859daf9fd2550466d90e9d43d7e6bd7d",
+        "faces": 158778,
+        "bodyFaces": 59996,
+        "featherGroups": 49391,
+        "vertices": 245272,
+        "bodyVertices": 47708,
+        "maps": [
+          [
+            "chinstrap Albedo",
+            2304,
+            2304
+          ],
+          [
+            "chinstrap Roughness",
+            1536,
+            1536
+          ],
+          [
+            "chinstrap Normal",
+            1280,
+            1280
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 72,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "UNSUPPORTED_EXTENSION",
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "master": {
+        "id": "chinstrap",
+        "kind": "master",
+        "bytes": 84429912,
+        "sha256": "c30aaa3063d4df47d21df67e9cd0417b9b3fe1601c1c4074222b8994d1780a96",
+        "faces": 1091342,
+        "bodyFaces": 848472,
+        "featherGroups": 121435,
+        "vertices": 960195,
+        "bodyVertices": 474455,
+        "maps": [
+          [
+            "chinstrap Albedo",
+            8192,
+            8192
+          ],
+          [
+            "chinstrap Roughness",
+            3072,
+            3072
+          ],
+          [
+            "chinstrap Normal",
+            4096,
+            4096
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 72,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "downloaded": {
+        "id": "chinstrap",
+        "kind": "download",
+        "bytes": 12740244,
+        "sha256": "3f7c0d62a3f20110f6fa4ab611490681939f9941a7d065a55c87a08817fca122",
+        "faces": 158778,
+        "bodyFaces": 59996,
+        "featherGroups": 49391,
+        "vertices": 245272,
+        "bodyVertices": 47708,
+        "maps": [
+          [
+            "chinstrap Albedo",
+            2304,
+            2304
+          ],
+          [
+            "chinstrap Roughness",
+            1536,
+            1536
+          ],
+          [
+            "chinstrap Normal",
+            1280,
+            1280
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 72,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "motion": {
+        "id": "chinstrap",
+        "invalid": 0,
+        "plumage": {
+          "featherGroups": 49391,
+          "movingFlipperGroups": [
+            1822,
+            1167
+          ],
+          "bodyGroups": 46402
+        },
+        "vertices": 47708,
+        "affected": [
+          46456,
+          1864,
+          1095
+        ],
+        "anchors": 8793,
+        "weightSumError": 0,
+        "heightMm": 719.809,
+        "heightErrorMm": 0.191,
+        "baseOffsetMm": 0.002,
+        "footDriftMm": 0,
+        "loopDriftMm": 0,
+        "wingTravelMm": [
+          187.205,
+          75.547
+        ],
+        "maxEdgeDeltaMm": 13.059,
+        "largeStretch": 0,
+        "edgesTested": 178362,
+        "spansMm": [
+          472.558,
+          514.323,
+          565.949,
+          613.753,
+          653.383,
+          653.383,
+          653.383,
+          565.949,
+          472.558
+        ],
+        "times": [
+          0,
+          0.2125,
+          0.425,
+          0.6375,
+          0.85,
+          1.075,
+          1.3,
+          1.725,
+          2.15
+        ],
+        "passed": true
+      },
+      "masterMotion": {
+        "id": "chinstrap",
+        "invalid": 0,
+        "plumage": {
+          "featherGroups": 121435,
+          "movingFlipperGroups": [
+            4341,
+            2604
+          ],
+          "bodyGroups": 114490
+        },
+        "vertices": 474455,
+        "affected": [
+          455586,
+          24665,
+          16497
+        ],
+        "anchors": 78763,
+        "weightSumError": 0,
+        "heightMm": 720,
+        "heightErrorMm": 0,
+        "baseOffsetMm": 0,
+        "footDriftMm": 0,
+        "loopDriftMm": 0,
+        "wingTravelMm": [
+          187.286,
+          75.66
+        ],
+        "maxEdgeDeltaMm": 3.221,
+        "largeStretch": 0,
+        "edgesTested": 2069468,
+        "spansMm": [
+          472.706,
+          514.564,
+          565.931,
+          613.771,
+          653.5,
+          653.5,
+          653.5,
+          565.931,
+          472.706
+        ],
+        "times": [
+          0,
+          0.2125,
+          0.425,
+          0.6375,
+          0.85,
+          1.075,
+          1.3,
+          1.725,
+          2.15
+        ],
+        "passed": true
+      }
+    },
+    "gentoo": {
+      "views": {
+        "natural": {
+          "exactReimport": true,
+          "alphaIoU": 0.987917,
+          "meanRgbError": 9.62
+        },
+        "front": {
+          "exactReimport": true,
+          "alphaIoU": 0.987016,
+          "meanRgbError": 9.64
+        },
+        "side": {
+          "exactReimport": true,
+          "alphaIoU": 0.988677,
+          "meanRgbError": 9.12
+        },
+        "back": {
+          "exactReimport": true,
+          "alphaIoU": 0.990299,
+          "meanRgbError": 8.83
+        },
+        "far": {
+          "exactReimport": true,
+          "alphaIoU": 0.989075,
+          "meanRgbError": 8.28
+        },
+        "head": {
+          "exactReimport": true,
+          "alphaIoU": 0.992722,
+          "meanRgbError": 10.4
+        },
+        "above": {
+          "exactReimport": true,
+          "alphaIoU": 0.981542,
+          "meanRgbError": 9.11
+        },
+        "spread": {
+          "exactReimport": true,
+          "alphaIoU": 0.986163,
+          "meanRgbError": 9.78
+        }
+      },
+      "lowPower": {
+        "uniqueFrames": 36,
+        "minPaddingPx": 7,
+        "maxBoundDriftPx": 0
+      },
+      "web": {
+        "id": "gentoo",
+        "kind": "web",
+        "bytes": 7542608,
+        "sha256": "54986eef0d5efdb968de45f0ad6c63bc33e7f28a8e159ff389de2d9eff4059a8",
+        "faces": 160310,
+        "bodyFaces": 59980,
+        "featherGroups": 50165,
+        "vertices": 257771,
+        "bodyVertices": 57111,
+        "maps": [
+          [
+            "gentoo Albedo",
+            2304,
+            2304
+          ],
+          [
+            "gentoo Roughness",
+            1536,
+            1536
+          ],
+          [
+            "gentoo Normal",
+            1280,
+            1280
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 71,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "UNSUPPORTED_EXTENSION",
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "master": {
+        "id": "gentoo",
+        "kind": "master",
+        "bytes": 88905048,
+        "sha256": "5ccc73e211b9ddb0ed12bfd98c09bc63a7a221201692dee170939d4313de490f",
+        "faces": 1103350,
+        "bodyFaces": 848736,
+        "featherGroups": 127307,
+        "vertices": 1010535,
+        "bodyVertices": 501307,
+        "maps": [
+          [
+            "gentoo Albedo",
+            8192,
+            8192
+          ],
+          [
+            "gentoo Roughness",
+            3072,
+            3072
+          ],
+          [
+            "gentoo Normal",
+            4096,
+            4096
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 71,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "downloaded": {
+        "id": "gentoo",
+        "kind": "download",
+        "bytes": 13381508,
+        "sha256": "b3561e26293803c7c42b96d616a5fb32028a1ad1a946ea130f9c4199200e759e",
+        "faces": 160310,
+        "bodyFaces": 59980,
+        "featherGroups": 50165,
+        "vertices": 257771,
+        "bodyVertices": 57111,
+        "maps": [
+          [
+            "gentoo Albedo",
+            2304,
+            2304
+          ],
+          [
+            "gentoo Roughness",
+            1536,
+            1536
+          ],
+          [
+            "gentoo Normal",
+            1280,
+            1280
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 71,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "motion": {
+        "id": "gentoo",
+        "invalid": 0,
+        "plumage": {
+          "featherGroups": 50165,
+          "movingFlipperGroups": [
+            3302,
+            2182
+          ],
+          "bodyGroups": 44681
+        },
+        "vertices": 57111,
+        "affected": [
+          56133,
+          1245,
+          750
+        ],
+        "anchors": 864,
+        "weightSumError": 0,
+        "heightMm": 709.858,
+        "heightErrorMm": 0.142,
+        "baseOffsetMm": 0.066,
+        "footDriftMm": 0,
+        "loopDriftMm": 0,
+        "wingTravelMm": [
+          116.14,
+          188.763
+        ],
+        "maxEdgeDeltaMm": 15.084,
+        "largeStretch": 0,
+        "edgesTested": 177350,
+        "spansMm": [
+          614.672,
+          663.948,
+          710.435,
+          752.161,
+          784.06,
+          784.06,
+          784.06,
+          710.435,
+          614.672
+        ],
+        "times": [
+          0,
+          0.2125,
+          0.425,
+          0.6375,
+          0.85,
+          1.075,
+          1.3,
+          1.725,
+          2.15
+        ],
+        "passed": true
+      },
+      "masterMotion": {
+        "id": "gentoo",
+        "invalid": 0,
+        "plumage": {
+          "featherGroups": 127307,
+          "movingFlipperGroups": [
+            8124,
+            4921
+          ],
+          "bodyGroups": 114262
+        },
+        "vertices": 501307,
+        "affected": [
+          483662,
+          17006,
+          12672
+        ],
+        "anchors": 10083,
+        "weightSumError": 0,
+        "heightMm": 710,
+        "heightErrorMm": 0,
+        "baseOffsetMm": 0,
+        "footDriftMm": 0,
+        "loopDriftMm": 0,
+        "wingTravelMm": [
+          116.185,
+          188.931
+        ],
+        "maxEdgeDeltaMm": 3.904,
+        "largeStretch": 0,
+        "edgesTested": 1982340,
+        "spansMm": [
+          615.07,
+          664.189,
+          710.598,
+          752.399,
+          784.634,
+          784.634,
+          784.634,
+          710.598,
+          615.07
+        ],
+        "times": [
+          0,
+          0.2125,
+          0.425,
+          0.6375,
+          0.85,
+          1.075,
+          1.3,
+          1.725,
+          2.15
+        ],
+        "passed": true
+      }
+    },
+    "little": {
+      "views": {
+        "natural": {
+          "exactReimport": true,
+          "alphaIoU": 0.988759,
+          "meanRgbError": 9.44
+        },
+        "front": {
+          "exactReimport": true,
+          "alphaIoU": 0.987116,
+          "meanRgbError": 9.51
+        },
+        "side": {
+          "exactReimport": true,
+          "alphaIoU": 0.989117,
+          "meanRgbError": 9.13
+        },
+        "back": {
+          "exactReimport": true,
+          "alphaIoU": 0.989323,
+          "meanRgbError": 8.7
+        },
+        "far": {
+          "exactReimport": true,
+          "alphaIoU": 0.989356,
+          "meanRgbError": 9.76
+        },
+        "head": {
+          "exactReimport": true,
+          "alphaIoU": 0.992824,
+          "meanRgbError": 11.66
+        },
+        "above": {
+          "exactReimport": true,
+          "alphaIoU": 0.988561,
+          "meanRgbError": 9.72
+        },
+        "spread": {
+          "exactReimport": true,
+          "alphaIoU": 0.986391,
+          "meanRgbError": 9.58
+        }
+      },
+      "lowPower": {
+        "uniqueFrames": 36,
+        "minPaddingPx": 7,
+        "maxBoundDriftPx": 0
+      },
+      "web": {
+        "id": "little",
+        "kind": "web",
+        "bytes": 8779376,
+        "sha256": "1922ec93c0bd8d50e9c3cbf97d12e7b6509afaeb9e550015c06c3426ab6e6ef7",
+        "faces": 196728,
+        "bodyFaces": 59998,
+        "featherGroups": 68365,
+        "vertices": 322441,
+        "bodyVertices": 48981,
+        "maps": [
+          [
+            "little Albedo",
+            2304,
+            2304
+          ],
+          [
+            "little Roughness",
+            1536,
+            1536
+          ],
+          [
+            "little Normal",
+            1280,
+            1280
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 33,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "UNSUPPORTED_EXTENSION",
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "master": {
+        "id": "little",
+        "kind": "master",
+        "bytes": 96706056,
+        "sha256": "6851e5199fc29ee41949ada5075e3328040b98539915e22444a2de08960112f0",
+        "faces": 1183462,
+        "bodyFaces": 847938,
+        "featherGroups": 167762,
+        "vertices": 1149008,
+        "bodyVertices": 477960,
+        "maps": [
+          [
+            "little Albedo",
+            8192,
+            8192
+          ],
+          [
+            "little Roughness",
+            3072,
+            3072
+          ],
+          [
+            "little Normal",
+            4096,
+            4096
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 33,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "downloaded": {
+        "id": "little",
+        "kind": "download",
+        "bytes": 16117104,
+        "sha256": "0995afbe00de72f46423ce5ee34b8aed534e748825d1aafa7fa0d39005265645",
+        "faces": 196728,
+        "bodyFaces": 59998,
+        "featherGroups": 68365,
+        "vertices": 322441,
+        "bodyVertices": 48981,
+        "maps": [
+          [
+            "little Albedo",
+            2304,
+            2304
+          ],
+          [
+            "little Roughness",
+            1536,
+            1536
+          ],
+          [
+            "little Normal",
+            1280,
+            1280
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 33,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "motion": {
+        "id": "little",
+        "invalid": 0,
+        "plumage": {
+          "featherGroups": 68365,
+          "movingFlipperGroups": [
+            2549,
+            2397
+          ],
+          "bodyGroups": 63419
+        },
+        "vertices": 48981,
+        "affected": [
+          46551,
+          3339,
+          2104
+        ],
+        "anchors": 1049,
+        "weightSumError": 0,
+        "heightMm": 329.933,
+        "heightErrorMm": 0.067,
+        "baseOffsetMm": 0.031,
+        "footDriftMm": 0,
+        "loopDriftMm": 0,
+        "wingTravelMm": [
+          67.567,
+          62.902
+        ],
+        "maxEdgeDeltaMm": 3.765,
+        "largeStretch": 0,
+        "edgesTested": 178984,
+        "spansMm": [
+          274.74,
+          300.74,
+          324.147,
+          345.205,
+          362.254,
+          362.254,
+          362.254,
+          324.147,
+          274.74
+        ],
+        "times": [
+          0,
+          0.2125,
+          0.425,
+          0.6375,
+          0.85,
+          1.075,
+          1.3,
+          1.725,
+          2.15
+        ],
+        "passed": true
+      },
+      "masterMotion": {
+        "id": "little",
+        "invalid": 0,
+        "plumage": {
+          "featherGroups": 167762,
+          "movingFlipperGroups": [
+            6232,
+            5859
+          ],
+          "bodyGroups": 155671
+        },
+        "vertices": 477960,
+        "affected": [
+          447800,
+          34413,
+          26477
+        ],
+        "anchors": 13879,
+        "weightSumError": 0,
+        "heightMm": 330,
+        "heightErrorMm": 0,
+        "baseOffsetMm": 0,
+        "footDriftMm": 0,
+        "loopDriftMm": 0,
+        "wingTravelMm": [
+          67.595,
+          62.9
+        ],
+        "maxEdgeDeltaMm": 0.863,
+        "largeStretch": 0,
+        "edgesTested": 2094110,
+        "spansMm": [
+          274.872,
+          300.845,
+          324.783,
+          345.565,
+          362.457,
+          362.458,
+          362.457,
+          324.783,
+          274.872
+        ],
+        "times": [
+          0,
+          0.2125,
+          0.425,
+          0.6375,
+          0.85,
+          1.075,
+          1.3,
+          1.725,
+          2.15
+        ],
+        "passed": true
+      }
+    },
+    "african": {
+      "views": {
+        "natural": {
+          "exactReimport": true,
+          "alphaIoU": 0.992863,
+          "meanRgbError": 10.45
+        },
+        "front": {
+          "exactReimport": true,
+          "alphaIoU": 0.992645,
+          "meanRgbError": 10.41
+        },
+        "side": {
+          "exactReimport": true,
+          "alphaIoU": 0.991848,
+          "meanRgbError": 7.51
+        },
+        "back": {
+          "exactReimport": true,
+          "alphaIoU": 0.993093,
+          "meanRgbError": 6.3
+        },
+        "far": {
+          "exactReimport": true,
+          "alphaIoU": 0.989515,
+          "meanRgbError": 7.45
+        },
+        "head": {
+          "exactReimport": true,
+          "alphaIoU": 0.993468,
+          "meanRgbError": 10.64
+        },
+        "above": {
+          "exactReimport": true,
+          "alphaIoU": 0.98833,
+          "meanRgbError": 8.31
+        },
+        "spread": {
+          "exactReimport": true,
+          "alphaIoU": 0.991613,
+          "meanRgbError": 10.24
+        }
+      },
+      "lowPower": {
+        "uniqueFrames": 36,
+        "minPaddingPx": 14,
+        "maxBoundDriftPx": 0
+      },
+      "web": {
+        "id": "african",
+        "kind": "web",
+        "bytes": 4966896,
+        "sha256": "7f9f770cd29f9d6b894da4ffa8791112189622c871a546dc07d57b38c38c17f3",
+        "faces": 118164,
+        "bodyFaces": 60000,
+        "featherGroups": 29082,
+        "vertices": 155553,
+        "bodyVertices": 39225,
+        "maps": [
+          [
+            "african Albedo",
+            2304,
+            2304
+          ],
+          [
+            "african Roughness",
+            1536,
+            1536
+          ],
+          [
+            "african Normal",
+            1280,
+            1280
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 60,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "UNSUPPORTED_EXTENSION",
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "master": {
+        "id": "african",
+        "kind": "master",
+        "bytes": 68423420,
+        "sha256": "5ba82afa7e7280c27bc9c464501f7e1c4d84276a2da9c255806de8ef09dff5aa",
+        "faces": 986504,
+        "bodyFaces": 849674,
+        "featherGroups": 68415,
+        "vertices": 721092,
+        "bodyVertices": 447432,
+        "maps": [
+          [
+            "african Albedo",
+            8192,
+            8192
+          ],
+          [
+            "african Roughness",
+            3072,
+            3072
+          ],
+          [
+            "african Normal",
+            4096,
+            4096
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 60,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "downloaded": {
+        "id": "african",
+        "kind": "download",
+        "bytes": 8604172,
+        "sha256": "6e69fe77d1b29caad6d9a88ce123118f95f30e2c6086b1f5b8008af26b86a29a",
+        "faces": 118164,
+        "bodyFaces": 60000,
+        "featherGroups": 29082,
+        "vertices": 155553,
+        "bodyVertices": 39225,
+        "maps": [
+          [
+            "african Albedo",
+            2304,
+            2304
+          ],
+          [
+            "african Roughness",
+            1536,
+            1536
+          ],
+          [
+            "african Normal",
+            1280,
+            1280
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 60,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "motion": {
+        "id": "african",
+        "invalid": 0,
+        "plumage": {
+          "featherGroups": 29082,
+          "movingFlipperGroups": [
+            1414,
+            1470
+          ],
+          "bodyGroups": 26198
+        },
+        "vertices": 39225,
+        "affected": [
+          37548,
+          2024,
+          1481
+        ],
+        "anchors": 5132,
+        "weightSumError": 0,
+        "heightMm": 599.81,
+        "heightErrorMm": 0.19,
+        "baseOffsetMm": 0.15,
+        "footDriftMm": 0,
+        "loopDriftMm": 0,
+        "wingTravelMm": [
+          125.45,
+          125.027
+        ],
+        "maxEdgeDeltaMm": 5.184,
+        "largeStretch": 0,
+        "edgesTested": 178130,
+        "spansMm": [
+          402.717,
+          455.63,
+          504.108,
+          546.839,
+          580.834,
+          580.834,
+          580.834,
+          504.108,
+          402.717
+        ],
+        "times": [
+          0,
+          0.2125,
+          0.425,
+          0.6375,
+          0.85,
+          1.075,
+          1.3,
+          1.725,
+          2.15
+        ],
+        "passed": true
+      },
+      "masterMotion": {
+        "id": "african",
+        "invalid": 0,
+        "plumage": {
+          "featherGroups": 68415,
+          "movingFlipperGroups": [
+            3146,
+            3374
+          ],
+          "bodyGroups": 61895
+        },
+        "vertices": 447432,
+        "affected": [
+          423111,
+          24156,
+          22178
+        ],
+        "anchors": 53967,
+        "weightSumError": 0,
+        "heightMm": 600,
+        "heightErrorMm": 0,
+        "baseOffsetMm": 0,
+        "footDriftMm": 0,
+        "loopDriftMm": 0,
+        "wingTravelMm": [
+          125.576,
+          125.138
+        ],
+        "maxEdgeDeltaMm": 0.891,
+        "largeStretch": 0,
+        "edgesTested": 1795870,
+        "spansMm": [
+          402.723,
+          455.67,
+          504.415,
+          546.906,
+          580.877,
+          580.877,
+          580.877,
+          504.415,
+          402.723
+        ],
+        "times": [
+          0,
+          0.2125,
+          0.425,
+          0.6375,
+          0.85,
+          1.075,
+          1.3,
+          1.725,
+          2.15
+        ],
+        "passed": true
+      }
+    },
+    "galapagos": {
+      "views": {
+        "natural": {
+          "exactReimport": true,
+          "alphaIoU": 0.99205,
+          "meanRgbError": 9.35
+        },
+        "front": {
+          "exactReimport": true,
+          "alphaIoU": 0.991906,
+          "meanRgbError": 9.59
+        },
+        "side": {
+          "exactReimport": true,
+          "alphaIoU": 0.991814,
+          "meanRgbError": 7.79
+        },
+        "back": {
+          "exactReimport": true,
+          "alphaIoU": 0.992737,
+          "meanRgbError": 7.62
+        },
+        "far": {
+          "exactReimport": true,
+          "alphaIoU": 0.990743,
+          "meanRgbError": 8.08
+        },
+        "head": {
+          "exactReimport": true,
+          "alphaIoU": 0.993201,
+          "meanRgbError": 10.66
+        },
+        "above": {
+          "exactReimport": true,
+          "alphaIoU": 0.991619,
+          "meanRgbError": 7.87
+        },
+        "spread": {
+          "exactReimport": true,
+          "alphaIoU": 0.991389,
+          "meanRgbError": 9.39
+        }
+      },
+      "lowPower": {
+        "uniqueFrames": 36,
+        "minPaddingPx": 9,
+        "maxBoundDriftPx": 0
+      },
+      "web": {
+        "id": "galapagos",
+        "kind": "web",
+        "bytes": 6665388,
+        "sha256": "7e162cc6aac3bd39dc2e7aa2cf891166e93339fc630637cfee41fe64fe3a549c",
+        "faces": 141938,
+        "bodyFaces": 59998,
+        "featherGroups": 40970,
+        "vertices": 215569,
+        "bodyVertices": 51689,
+        "maps": [
+          [
+            "galapagos Albedo",
+            2304,
+            2304
+          ],
+          [
+            "galapagos Roughness",
+            1536,
+            1536
+          ],
+          [
+            "galapagos Normal",
+            1280,
+            1280
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 52,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "UNSUPPORTED_EXTENSION",
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "master": {
+        "id": "galapagos",
+        "kind": "master",
+        "bytes": 82008760,
+        "sha256": "b8014b9387729183ce6f2168e91b005bf5a01b5b47a63b241dd8875a9073c406",
+        "faces": 1051172,
+        "bodyFaces": 848988,
+        "featherGroups": 101092,
+        "vertices": 889086,
+        "bodyVertices": 484718,
+        "maps": [
+          [
+            "galapagos Albedo",
+            8192,
+            8192
+          ],
+          [
+            "galapagos Roughness",
+            3072,
+            3072
+          ],
+          [
+            "galapagos Normal",
+            4096,
+            4096
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 52,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "downloaded": {
+        "id": "galapagos",
+        "kind": "download",
+        "bytes": 11600676,
+        "sha256": "dc05989cbbdc66927e965620de92a599bfeb85f5817ca7dffc0b4c70ba18b07f",
+        "faces": 141938,
+        "bodyFaces": 59998,
+        "featherGroups": 40970,
+        "vertices": 215569,
+        "bodyVertices": 51689,
+        "maps": [
+          [
+            "galapagos Albedo",
+            2304,
+            2304
+          ],
+          [
+            "galapagos Roughness",
+            1536,
+            1536
+          ],
+          [
+            "galapagos Normal",
+            1280,
+            1280
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 52,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "motion": {
+        "id": "galapagos",
+        "invalid": 0,
+        "plumage": {
+          "featherGroups": 40970,
+          "movingFlipperGroups": [
+            1632,
+            1676
+          ],
+          "bodyGroups": 37662
+        },
+        "vertices": 51689,
+        "affected": [
+          49348,
+          2158,
+          2317
+        ],
+        "anchors": 3762,
+        "weightSumError": 0,
+        "heightMm": 519.783,
+        "heightErrorMm": 0.217,
+        "baseOffsetMm": 0.16,
+        "footDriftMm": 0,
+        "loopDriftMm": 0,
+        "wingTravelMm": [
+          108.415,
+          108.461
+        ],
+        "maxEdgeDeltaMm": 2.089,
+        "largeStretch": 0,
+        "edgesTested": 178032,
+        "spansMm": [
+          389.49,
+          430.257,
+          465.407,
+          494.087,
+          515.086,
+          515.086,
+          515.086,
+          465.407,
+          389.49
+        ],
+        "times": [
+          0,
+          0.2125,
+          0.425,
+          0.6375,
+          0.85,
+          1.075,
+          1.3,
+          1.725,
+          2.15
+        ],
+        "passed": true
+      },
+      "masterMotion": {
+        "id": "galapagos",
+        "invalid": 0,
+        "plumage": {
+          "featherGroups": 101092,
+          "movingFlipperGroups": [
+            3960,
+            4051
+          ],
+          "bodyGroups": 93081
+        },
+        "vertices": 484718,
+        "affected": [
+          455775,
+          23350,
+          23293
+        ],
+        "anchors": 39774,
+        "weightSumError": 0,
+        "heightMm": 520,
+        "heightErrorMm": 0,
+        "baseOffsetMm": 0,
+        "footDriftMm": 0,
+        "loopDriftMm": 0,
+        "wingTravelMm": [
+          108.589,
+          108.654
+        ],
+        "maxEdgeDeltaMm": 0.685,
+        "largeStretch": 0,
+        "edgesTested": 1942036,
+        "spansMm": [
+          389.694,
+          430.516,
+          465.648,
+          494.647,
+          515.827,
+          515.827,
+          515.827,
+          465.648,
+          389.694
+        ],
+        "times": [
+          0,
+          0.2125,
+          0.425,
+          0.6375,
+          0.85,
+          1.075,
+          1.3,
+          1.725,
+          2.15
+        ],
+        "passed": true
+      }
+    },
+    "humboldt": {
+      "views": {
+        "natural": {
+          "exactReimport": true,
+          "alphaIoU": 0.988803,
+          "meanRgbError": 10.24
+        },
+        "front": {
+          "exactReimport": true,
+          "alphaIoU": 0.988191,
+          "meanRgbError": 10.24
+        },
+        "side": {
+          "exactReimport": true,
+          "alphaIoU": 0.986452,
+          "meanRgbError": 8.75
+        },
+        "back": {
+          "exactReimport": true,
+          "alphaIoU": 0.991537,
+          "meanRgbError": 8.06
+        },
+        "far": {
+          "exactReimport": true,
+          "alphaIoU": 0.9878,
+          "meanRgbError": 9.46
+        },
+        "head": {
+          "exactReimport": true,
+          "alphaIoU": 0.989132,
+          "meanRgbError": 13.05
+        },
+        "above": {
+          "exactReimport": true,
+          "alphaIoU": 0.987913,
+          "meanRgbError": 9.95
+        },
+        "spread": {
+          "exactReimport": true,
+          "alphaIoU": 0.986677,
+          "meanRgbError": 10.41
+        }
+      },
+      "lowPower": {
+        "uniqueFrames": 36,
+        "minPaddingPx": 9,
+        "maxBoundDriftPx": 0
+      },
+      "web": {
+        "id": "humboldt",
+        "kind": "web",
+        "bytes": 6517960,
+        "sha256": "ee4e044c4295d36f8d12cf3ea11c80b3eca878d50e85657346b1cd8dea371204",
+        "faces": 142538,
+        "bodyFaces": 59994,
+        "featherGroups": 41272,
+        "vertices": 216081,
+        "bodyVertices": 50993,
+        "maps": [
+          [
+            "humboldt Albedo",
+            2304,
+            2304
+          ],
+          [
+            "humboldt Roughness",
+            1536,
+            1536
+          ],
+          [
+            "humboldt Normal",
+            1280,
+            1280
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 70,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "UNSUPPORTED_EXTENSION",
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "master": {
+        "id": "humboldt",
+        "kind": "master",
+        "bytes": 82109896,
+        "sha256": "b30f29ab665bf50ed70802f19e4554980d34da4ca1524540f7d8e572f5d82947",
+        "faces": 1056418,
+        "bodyFaces": 848052,
+        "featherGroups": 104183,
+        "vertices": 902800,
+        "bodyVertices": 486068,
+        "maps": [
+          [
+            "humboldt Albedo",
+            8192,
+            8192
+          ],
+          [
+            "humboldt Roughness",
+            3072,
+            3072
+          ],
+          [
+            "humboldt Normal",
+            4096,
+            4096
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 70,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "downloaded": {
+        "id": "humboldt",
+        "kind": "download",
+        "bytes": 11425712,
+        "sha256": "a7f56f7aff35aca6ba91fbc1fa97d5641c66907014ab6fd02cf3cf9ea1a34fd3",
+        "faces": 142538,
+        "bodyFaces": 59994,
+        "featherGroups": 41272,
+        "vertices": 216081,
+        "bodyVertices": 50993,
+        "maps": [
+          [
+            "humboldt Albedo",
+            2304,
+            2304
+          ],
+          [
+            "humboldt Roughness",
+            1536,
+            1536
+          ],
+          [
+            "humboldt Normal",
+            1280,
+            1280
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 70,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "motion": {
+        "id": "humboldt",
+        "invalid": 0,
+        "plumage": {
+          "featherGroups": 41272,
+          "movingFlipperGroups": [
+            2453,
+            1314
+          ],
+          "bodyGroups": 37505
+        },
+        "vertices": 50993,
+        "affected": [
+          49365,
+          3413,
+          1523
+        ],
+        "anchors": 4021,
+        "weightSumError": 0,
+        "heightMm": 699.51,
+        "heightErrorMm": 0.49,
+        "baseOffsetMm": 0.309,
+        "footDriftMm": 0,
+        "loopDriftMm": 0,
+        "wingTravelMm": [
+          183.854,
+          90.962
+        ],
+        "maxEdgeDeltaMm": 11.56,
+        "largeStretch": 0,
+        "edgesTested": 178030,
+        "spansMm": [
+          454.115,
+          470.495,
+          523.089,
+          575.239,
+          619.27,
+          619.27,
+          619.27,
+          523.089,
+          454.115
+        ],
+        "times": [
+          0,
+          0.2125,
+          0.425,
+          0.6375,
+          0.85,
+          1.075,
+          1.3,
+          1.725,
+          2.15
+        ],
+        "passed": true
+      },
+      "masterMotion": {
+        "id": "humboldt",
+        "invalid": 0,
+        "plumage": {
+          "featherGroups": 104183,
+          "movingFlipperGroups": [
+            5928,
+            3302
+          ],
+          "bodyGroups": 94953
+        },
+        "vertices": 486068,
+        "affected": [
+          465182,
+          36890,
+          18735
+        ],
+        "anchors": 46478,
+        "weightSumError": 0,
+        "heightMm": 700,
+        "heightErrorMm": 0,
+        "baseOffsetMm": 0,
+        "footDriftMm": 0,
+        "loopDriftMm": 0,
+        "wingTravelMm": [
+          183.869,
+          91.182
+        ],
+        "maxEdgeDeltaMm": 2.237,
+        "largeStretch": 0,
+        "edgesTested": 1938510,
+        "spansMm": [
+          454.464,
+          470.877,
+          523.154,
+          575.528,
+          619.264,
+          619.264,
+          619.264,
+          523.154,
+          454.464
+        ],
+        "times": [
+          0,
+          0.2125,
+          0.425,
+          0.6375,
+          0.85,
+          1.075,
+          1.3,
+          1.725,
+          2.15
+        ],
+        "passed": true
+      }
+    },
+    "magellanic": {
+      "views": {
+        "natural": {
+          "exactReimport": true,
+          "alphaIoU": 0.991386,
+          "meanRgbError": 10.26
+        },
+        "front": {
+          "exactReimport": true,
+          "alphaIoU": 0.990762,
+          "meanRgbError": 10.24
+        },
+        "side": {
+          "exactReimport": true,
+          "alphaIoU": 0.99304,
+          "meanRgbError": 7.83
+        },
+        "back": {
+          "exactReimport": true,
+          "alphaIoU": 0.991743,
+          "meanRgbError": 7.05
+        },
+        "far": {
+          "exactReimport": true,
+          "alphaIoU": 0.992532,
+          "meanRgbError": 7.97
+        },
+        "head": {
+          "exactReimport": true,
+          "alphaIoU": 0.990289,
+          "meanRgbError": 12.78
+        },
+        "above": {
+          "exactReimport": true,
+          "alphaIoU": 0.989167,
+          "meanRgbError": 9.06
+        },
+        "spread": {
+          "exactReimport": true,
+          "alphaIoU": 0.989697,
+          "meanRgbError": 10.13
+        }
+      },
+      "lowPower": {
+        "uniqueFrames": 36,
+        "minPaddingPx": 9,
+        "maxBoundDriftPx": 0
+      },
+      "web": {
+        "id": "magellanic",
+        "kind": "web",
+        "bytes": 5761848,
+        "sha256": "68a51708f172ae3d2ff3de4b89f78d4909d91e8d9d7c31a0f67ba2a6d4449ce8",
+        "faces": 129864,
+        "bodyFaces": 59990,
+        "featherGroups": 34937,
+        "vertices": 184072,
+        "bodyVertices": 44324,
+        "maps": [
+          [
+            "magellanic Albedo",
+            2304,
+            2304
+          ],
+          [
+            "magellanic Roughness",
+            1536,
+            1536
+          ],
+          [
+            "magellanic Normal",
+            1280,
+            1280
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 65,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "UNSUPPORTED_EXTENSION",
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "master": {
+        "id": "magellanic",
+        "kind": "master",
+        "bytes": 75622604,
+        "sha256": "e93beebf0c14910631d2bef569dd26aa3270f01195718b55e6a1cc614a042fb0",
+        "faces": 1015366,
+        "bodyFaces": 845460,
+        "featherGroups": 84953,
+        "vertices": 801969,
+        "bodyVertices": 462157,
+        "maps": [
+          [
+            "magellanic Albedo",
+            8192,
+            8192
+          ],
+          [
+            "magellanic Roughness",
+            3072,
+            3072
+          ],
+          [
+            "magellanic Normal",
+            4096,
+            4096
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 65,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "downloaded": {
+        "id": "magellanic",
+        "kind": "download",
+        "bytes": 10006128,
+        "sha256": "6b3820e0f7a9f0b339adad1d3b302e4eef6c40ef10aacce3a68cb3b07bbf5ed1",
+        "faces": 129864,
+        "bodyFaces": 59990,
+        "featherGroups": 34937,
+        "vertices": 184072,
+        "bodyVertices": 44324,
+        "maps": [
+          [
+            "magellanic Albedo",
+            2304,
+            2304
+          ],
+          [
+            "magellanic Roughness",
+            1536,
+            1536
+          ],
+          [
+            "magellanic Normal",
+            1280,
+            1280
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 65,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "motion": {
+        "id": "magellanic",
+        "invalid": 0,
+        "plumage": {
+          "featherGroups": 34937,
+          "movingFlipperGroups": [
+            1765,
+            1391
+          ],
+          "bodyGroups": 31781
+        },
+        "vertices": 44324,
+        "affected": [
+          42337,
+          2482,
+          1485
+        ],
+        "anchors": 12883,
+        "weightSumError": 0,
+        "heightMm": 649.919,
+        "heightErrorMm": 0.081,
+        "baseOffsetMm": 0.071,
+        "footDriftMm": 0,
+        "loopDriftMm": 0,
+        "wingTravelMm": [
+          190.901,
+          168.937
+        ],
+        "maxEdgeDeltaMm": 9.338,
+        "largeStretch": 0,
+        "edgesTested": 177352,
+        "spansMm": [
+          389.412,
+          469.619,
+          544.101,
+          606.79,
+          655.989,
+          655.989,
+          655.989,
+          544.101,
+          389.412
+        ],
+        "times": [
+          0,
+          0.2125,
+          0.425,
+          0.6375,
+          0.85,
+          1.075,
+          1.3,
+          1.725,
+          2.15
+        ],
+        "passed": true
+      },
+      "masterMotion": {
+        "id": "magellanic",
+        "invalid": 0,
+        "plumage": {
+          "featherGroups": 84953,
+          "movingFlipperGroups": [
+            4363,
+            3349
+          ],
+          "bodyGroups": 77241
+        },
+        "vertices": 462157,
+        "affected": [
+          436555,
+          30160,
+          20226
+        ],
+        "anchors": 105883,
+        "weightSumError": 0,
+        "heightMm": 650,
+        "heightErrorMm": 0,
+        "baseOffsetMm": 0,
+        "footDriftMm": 0,
+        "loopDriftMm": 0,
+        "wingTravelMm": [
+          190.97,
+          168.973
+        ],
+        "maxEdgeDeltaMm": 1.773,
+        "largeStretch": 0,
+        "edgesTested": 1967348,
+        "spansMm": [
+          389.408,
+          469.973,
+          544.232,
+          607.676,
+          656.553,
+          656.553,
+          656.553,
+          544.232,
+          389.408
+        ],
+        "times": [
+          0,
+          0.2125,
+          0.425,
+          0.6375,
+          0.85,
+          1.075,
+          1.3,
+          1.725,
+          2.15
+        ],
+        "passed": true
+      }
+    },
+    "yellow-eyed": {
+      "views": {
+        "natural": {
+          "exactReimport": true,
+          "alphaIoU": 0.991546,
+          "meanRgbError": 8.95
+        },
+        "front": {
+          "exactReimport": true,
+          "alphaIoU": 0.991512,
+          "meanRgbError": 8.99
+        },
+        "side": {
+          "exactReimport": true,
+          "alphaIoU": 0.990202,
+          "meanRgbError": 12.87
+        },
+        "back": {
+          "exactReimport": true,
+          "alphaIoU": 0.992903,
+          "meanRgbError": 13.74
+        },
+        "far": {
+          "exactReimport": true,
+          "alphaIoU": 0.991121,
+          "meanRgbError": 11.9
+        },
+        "head": {
+          "exactReimport": true,
+          "alphaIoU": 0.991036,
+          "meanRgbError": 12.86
+        },
+        "above": {
+          "exactReimport": true,
+          "alphaIoU": 0.988756,
+          "meanRgbError": 14.64
+        },
+        "spread": {
+          "exactReimport": true,
+          "alphaIoU": 0.990669,
+          "meanRgbError": 9.05
+        }
+      },
+      "lowPower": {
+        "uniqueFrames": 36,
+        "minPaddingPx": 9,
+        "maxBoundDriftPx": 0
+      },
+      "web": {
+        "id": "yellow-eyed",
+        "kind": "web",
+        "bytes": 5767508,
+        "sha256": "8a3639383f9d7f49017b3c6d3ac0da4abb3877093f3e261b016de8108c7649f4",
+        "faces": 125700,
+        "bodyFaces": 59996,
+        "featherGroups": 32852,
+        "vertices": 173037,
+        "bodyVertices": 41629,
+        "maps": [
+          [
+            "yellow-eyed Albedo",
+            2304,
+            2304
+          ],
+          [
+            "yellow-eyed Roughness",
+            1536,
+            1536
+          ],
+          [
+            "yellow-eyed Normal",
+            1280,
+            1280
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 65,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "UNSUPPORTED_EXTENSION",
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "master": {
+        "id": "yellow-eyed",
+        "kind": "master",
+        "bytes": 73381084,
+        "sha256": "f11ed9ba2ce279e116161c1718e8845e2928c12d9e183f49dce1e0265c52ec2c",
+        "faces": 1001608,
+        "bodyFaces": 847676,
+        "featherGroups": 76966,
+        "vertices": 758728,
+        "bodyVertices": 450864,
+        "maps": [
+          [
+            "yellow-eyed Albedo",
+            8192,
+            8192
+          ],
+          [
+            "yellow-eyed Roughness",
+            3072,
+            3072
+          ],
+          [
+            "yellow-eyed Normal",
+            4096,
+            4096
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 65,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "downloaded": {
+        "id": "yellow-eyed",
+        "kind": "download",
+        "bytes": 9747460,
+        "sha256": "efba8074bcf9ead23bbbf28beae1e3ba937751a7167ddae2d0c4ae9b1b2c7ca8",
+        "faces": 125700,
+        "bodyFaces": 59996,
+        "featherGroups": 32852,
+        "vertices": 173037,
+        "bodyVertices": 41629,
+        "maps": [
+          [
+            "yellow-eyed Albedo",
+            2304,
+            2304
+          ],
+          [
+            "yellow-eyed Roughness",
+            1536,
+            1536
+          ],
+          [
+            "yellow-eyed Normal",
+            1280,
+            1280
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 65,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "motion": {
+        "id": "yellow-eyed",
+        "invalid": 0,
+        "plumage": {
+          "featherGroups": 32852,
+          "movingFlipperGroups": [
+            1119,
+            1199
+          ],
+          "bodyGroups": 30534
+        },
+        "vertices": 41629,
+        "affected": [
+          40616,
+          1035,
+          1294
+        ],
+        "anchors": 9053,
+        "weightSumError": 0,
+        "heightMm": 649.799,
+        "heightErrorMm": 0.201,
+        "baseOffsetMm": 0.03,
+        "footDriftMm": 0,
+        "loopDriftMm": 0,
+        "wingTravelMm": [
+          132.368,
+          140.352
+        ],
+        "maxEdgeDeltaMm": 3.659,
+        "largeStretch": 0,
+        "edgesTested": 176388,
+        "spansMm": [
+          356.341,
+          418.337,
+          475.059,
+          523.196,
+          560.805,
+          560.805,
+          560.805,
+          475.059,
+          356.341
+        ],
+        "times": [
+          0,
+          0.2125,
+          0.425,
+          0.6375,
+          0.85,
+          1.075,
+          1.3,
+          1.725,
+          2.15
+        ],
+        "passed": true
+      },
+      "masterMotion": {
+        "id": "yellow-eyed",
+        "invalid": 0,
+        "plumage": {
+          "featherGroups": 76966,
+          "movingFlipperGroups": [
+            2524,
+            2701
+          ],
+          "bodyGroups": 71741
+        },
+        "vertices": 450864,
+        "affected": [
+          437727,
+          14496,
+          15387
+        ],
+        "anchors": 87044,
+        "weightSumError": 0,
+        "heightMm": 650,
+        "heightErrorMm": 0,
+        "baseOffsetMm": 0,
+        "footDriftMm": 0,
+        "loopDriftMm": 0,
+        "wingTravelMm": [
+          132.467,
+          140.499
+        ],
+        "maxEdgeDeltaMm": 1.016,
+        "largeStretch": 0,
+        "edgesTested": 1814054,
+        "spansMm": [
+          356.745,
+          418.463,
+          475.156,
+          523.261,
+          560.845,
+          560.845,
+          560.845,
+          475.156,
+          356.745
+        ],
+        "times": [
+          0,
+          0.2125,
+          0.425,
+          0.6375,
+          0.85,
+          1.075,
+          1.3,
+          1.725,
+          2.15
+        ],
+        "passed": true
+      }
+    },
+    "macaroni": {
+      "views": {
+        "natural": {
+          "exactReimport": true,
+          "alphaIoU": 0.98987,
+          "meanRgbError": 7.95
+        },
+        "front": {
+          "exactReimport": true,
+          "alphaIoU": 0.990729,
+          "meanRgbError": 8.99
+        },
+        "side": {
+          "exactReimport": true,
+          "alphaIoU": 0.990678,
+          "meanRgbError": 6.66
+        },
+        "back": {
+          "exactReimport": true,
+          "alphaIoU": 0.991698,
+          "meanRgbError": 6.07
+        },
+        "far": {
+          "exactReimport": true,
+          "alphaIoU": 0.991805,
+          "meanRgbError": 6.37
+        },
+        "head": {
+          "exactReimport": true,
+          "alphaIoU": 0.985991,
+          "meanRgbError": 7.6
+        },
+        "above": {
+          "exactReimport": true,
+          "alphaIoU": 0.985127,
+          "meanRgbError": 7.97
+        },
+        "spread": {
+          "exactReimport": true,
+          "alphaIoU": 0.989386,
+          "meanRgbError": 9.05
+        }
+      },
+      "lowPower": {
+        "uniqueFrames": 36,
+        "minPaddingPx": 9,
+        "maxBoundDriftPx": 0
+      },
+      "web": {
+        "id": "macaroni",
+        "kind": "web",
+        "bytes": 7970780,
+        "sha256": "1e450d63967c2564f1204d3c3a19d5aed7cfbf2afe936248ca9753110ac33cf7",
+        "faces": 196554,
+        "bodyFaces": 85976,
+        "featherGroups": 55289,
+        "vertices": 298451,
+        "bodyVertices": 77295,
+        "maps": [
+          [
+            "macaroni Albedo",
+            2304,
+            2016
+          ],
+          [
+            "macaroni Roughness",
+            1536,
+            1344
+          ],
+          [
+            "macaroni Normal",
+            1280,
+            1120
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 71,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "UNSUPPORTED_EXTENSION",
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "master": {
+        "id": "macaroni",
+        "kind": "master",
+        "bytes": 89864796,
+        "sha256": "b3da77ed31a54951d8a4a0c0202ba3a02b1caa4a10ad118115618f72b534f4ed",
+        "faces": 1085538,
+        "bodyFaces": 819592,
+        "featherGroups": 132973,
+        "vertices": 1017731,
+        "bodyVertices": 485839,
+        "maps": [
+          [
+            "macaroni Albedo",
+            9362,
+            8192
+          ],
+          [
+            "macaroni Roughness",
+            3072,
+            2688
+          ],
+          [
+            "macaroni Normal",
+            4681,
+            4096
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 71,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "downloaded": {
+        "id": "macaroni",
+        "kind": "download",
+        "bytes": 15391532,
+        "sha256": "84dd6c94b8de2b7d74b317740eb51b4bf0f49e76cd37f0a4021dd5969c6dbf73",
+        "faces": 196554,
+        "bodyFaces": 85976,
+        "featherGroups": 55289,
+        "vertices": 298451,
+        "bodyVertices": 77295,
+        "maps": [
+          [
+            "macaroni Albedo",
+            2304,
+            2016
+          ],
+          [
+            "macaroni Roughness",
+            1536,
+            1344
+          ],
+          [
+            "macaroni Normal",
+            1280,
+            1120
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 71,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "motion": {
+        "id": "macaroni",
+        "invalid": 0,
+        "plumage": {
+          "featherGroups": 55289,
+          "movingFlipperGroups": [
+            1195,
+            1167
+          ],
+          "bodyGroups": 52927
+        },
+        "vertices": 77295,
+        "affected": [
+          75220,
+          1161,
+          1584
+        ],
+        "anchors": 18710,
+        "weightSumError": 0,
+        "heightMm": 709.81,
+        "heightErrorMm": 0.19,
+        "baseOffsetMm": 0.181,
+        "footDriftMm": 0,
+        "loopDriftMm": 0,
+        "wingTravelMm": [
+          186.835,
+          186.259
+        ],
+        "maxEdgeDeltaMm": 9.121,
+        "largeStretch": 0,
+        "edgesTested": 249390,
+        "spansMm": [
+          368.953,
+          454.183,
+          534.325,
+          603.627,
+          656.671,
+          656.671,
+          656.671,
+          534.325,
+          368.953
+        ],
+        "times": [
+          0,
+          0.2125,
+          0.425,
+          0.6375,
+          0.85,
+          1.075,
+          1.3,
+          1.725,
+          2.15
+        ],
+        "passed": true
+      },
+      "masterMotion": {
+        "id": "macaroni",
+        "invalid": 0,
+        "plumage": {
+          "featherGroups": 132973,
+          "movingFlipperGroups": [
+            2702,
+            2746
+          ],
+          "bodyGroups": 127525
+        },
+        "vertices": 485839,
+        "affected": [
+          468896,
+          10539,
+          12014
+        ],
+        "anchors": 108652,
+        "weightSumError": 0,
+        "heightMm": 710,
+        "heightErrorMm": 0,
+        "baseOffsetMm": 0,
+        "footDriftMm": 0,
+        "loopDriftMm": 0,
+        "wingTravelMm": [
+          187.179,
+          186.259
+        ],
+        "maxEdgeDeltaMm": 3.181,
+        "largeStretch": 0,
+        "edgesTested": 2044824,
+        "spansMm": [
+          368.956,
+          454.3,
+          534.727,
+          603.926,
+          656.985,
+          656.985,
+          656.985,
+          534.727,
+          368.956
+        ],
+        "times": [
+          0,
+          0.2125,
+          0.425,
+          0.6375,
+          0.85,
+          1.075,
+          1.3,
+          1.725,
+          2.15
+        ],
+        "passed": true
+      }
+    },
+    "royal": {
+      "views": {
+        "natural": {
+          "exactReimport": true,
+          "alphaIoU": 0.987474,
+          "meanRgbError": 10.03
+        },
+        "front": {
+          "exactReimport": true,
+          "alphaIoU": 0.986428,
+          "meanRgbError": 9.74
+        },
+        "side": {
+          "exactReimport": true,
+          "alphaIoU": 0.99266,
+          "meanRgbError": 8.93
+        },
+        "back": {
+          "exactReimport": true,
+          "alphaIoU": 0.990009,
+          "meanRgbError": 6.37
+        },
+        "far": {
+          "exactReimport": true,
+          "alphaIoU": 0.991165,
+          "meanRgbError": 6.94
+        },
+        "head": {
+          "exactReimport": true,
+          "alphaIoU": 0.985908,
+          "meanRgbError": 10.6
+        },
+        "above": {
+          "exactReimport": true,
+          "alphaIoU": 0.986894,
+          "meanRgbError": 7.64
+        },
+        "spread": {
+          "exactReimport": true,
+          "alphaIoU": 0.986199,
+          "meanRgbError": 9.61
+        }
+      },
+      "lowPower": {
+        "uniqueFrames": 36,
+        "minPaddingPx": 9,
+        "maxBoundDriftPx": 0
+      },
+      "web": {
+        "id": "royal",
+        "kind": "web",
+        "bytes": 6537156,
+        "sha256": "4760246dbca2a784c4642ae2f0dab130f8401ff264620ff1ed428d46ec77e409",
+        "faces": 162640,
+        "bodyFaces": 85994,
+        "featherGroups": 38323,
+        "vertices": 214884,
+        "bodyVertices": 61592,
+        "maps": [
+          [
+            "royal Albedo",
+            2304,
+            2304
+          ],
+          [
+            "royal Roughness",
+            1536,
+            1536
+          ],
+          [
+            "royal Normal",
+            1280,
+            1280
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 71,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "UNSUPPORTED_EXTENSION",
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "master": {
+        "id": "royal",
+        "kind": "master",
+        "bytes": 76438244,
+        "sha256": "5c675951b70f699bdaf887519dc915a3f7ce36dd9887a691f083a795f8d1f727",
+        "faces": 1020028,
+        "bodyFaces": 837174,
+        "featherGroups": 91427,
+        "vertices": 826179,
+        "bodyVertices": 460471,
+        "maps": [
+          [
+            "royal Albedo",
+            8192,
+            8192
+          ],
+          [
+            "royal Roughness",
+            3072,
+            3072
+          ],
+          [
+            "royal Normal",
+            4096,
+            4096
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 71,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "downloaded": {
+        "id": "royal",
+        "kind": "download",
+        "bytes": 11530684,
+        "sha256": "9a4e511e820e61130a3acd009224affc966277f7753cab3b07380b82d40c74d2",
+        "faces": 162640,
+        "bodyFaces": 85994,
+        "featherGroups": 38323,
+        "vertices": 214884,
+        "bodyVertices": 61592,
+        "maps": [
+          [
+            "royal Albedo",
+            2304,
+            2304
+          ],
+          [
+            "royal Roughness",
+            1536,
+            1536
+          ],
+          [
+            "royal Normal",
+            1280,
+            1280
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 71,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "motion": {
+        "id": "royal",
+        "invalid": 0,
+        "plumage": {
+          "featherGroups": 38323,
+          "movingFlipperGroups": [
+            1557,
+            1049
+          ],
+          "bodyGroups": 35717
+        },
+        "vertices": 61592,
+        "affected": [
+          58225,
+          3097,
+          2217
+        ],
+        "anchors": 7697,
+        "weightSumError": 0,
+        "heightMm": 709.925,
+        "heightErrorMm": 0.075,
+        "baseOffsetMm": 0.075,
+        "footDriftMm": 0,
+        "loopDriftMm": 0,
+        "wingTravelMm": [
+          236.809,
+          114.29
+        ],
+        "maxEdgeDeltaMm": 22.214,
+        "largeStretch": 0,
+        "edgesTested": 252498,
+        "spansMm": [
+          467.224,
+          484.181,
+          528.567,
+          585.637,
+          627.975,
+          627.975,
+          627.975,
+          528.568,
+          467.224
+        ],
+        "times": [
+          0,
+          0.2125,
+          0.425,
+          0.6375,
+          0.85,
+          1.075,
+          1.3,
+          1.725,
+          2.15
+        ],
+        "passed": true
+      },
+      "masterMotion": {
+        "id": "royal",
+        "invalid": 0,
+        "plumage": {
+          "featherGroups": 91427,
+          "movingFlipperGroups": [
+            3585,
+            2453
+          ],
+          "bodyGroups": 85389
+        },
+        "vertices": 460471,
+        "affected": [
+          431989,
+          27008,
+          19278
+        ],
+        "anchors": 56883,
+        "weightSumError": 0,
+        "heightMm": 710,
+        "heightErrorMm": 0,
+        "baseOffsetMm": 0,
+        "footDriftMm": 0,
+        "loopDriftMm": 0,
+        "wingTravelMm": [
+          236.916,
+          114.395
+        ],
+        "maxEdgeDeltaMm": 3.961,
+        "largeStretch": 0,
+        "edgesTested": 1926798,
+        "spansMm": [
+          467.31,
+          484.392,
+          528.567,
+          585.72,
+          628.427,
+          628.427,
+          628.427,
+          528.567,
+          467.31
+        ],
+        "times": [
+          0,
+          0.2125,
+          0.425,
+          0.6375,
+          0.85,
+          1.075,
+          1.3,
+          1.725,
+          2.15
+        ],
+        "passed": true
+      }
+    },
+    "fiordland": {
+      "views": {
+        "natural": {
+          "exactReimport": true,
+          "alphaIoU": 0.991207,
+          "meanRgbError": 10.25
+        },
+        "front": {
+          "exactReimport": true,
+          "alphaIoU": 0.990737,
+          "meanRgbError": 10.31
+        },
+        "side": {
+          "exactReimport": true,
+          "alphaIoU": 0.987979,
+          "meanRgbError": 7.09
+        },
+        "back": {
+          "exactReimport": true,
+          "alphaIoU": 0.99083,
+          "meanRgbError": 6.1
+        },
+        "far": {
+          "exactReimport": true,
+          "alphaIoU": 0.988327,
+          "meanRgbError": 6.99
+        },
+        "head": {
+          "exactReimport": true,
+          "alphaIoU": 0.990409,
+          "meanRgbError": 10.69
+        },
+        "above": {
+          "exactReimport": true,
+          "alphaIoU": 0.990103,
+          "meanRgbError": 8.95
+        },
+        "spread": {
+          "exactReimport": true,
+          "alphaIoU": 0.989554,
+          "meanRgbError": 10.15
+        }
+      },
+      "lowPower": {
+        "uniqueFrames": 36,
+        "minPaddingPx": 14,
+        "maxBoundDriftPx": 0
+      },
+      "web": {
+        "id": "fiordland",
+        "kind": "web",
+        "bytes": 7101956,
+        "sha256": "55e83141335b859297f6c35b6bccd55f90892fead27593b6a2cf6f55bf3c56a0",
+        "faces": 184326,
+        "bodyFaces": 85986,
+        "featherGroups": 49170,
+        "vertices": 266626,
+        "bodyVertices": 69946,
+        "maps": [
+          [
+            "fiordland Albedo",
+            2304,
+            2016
+          ],
+          [
+            "fiordland Roughness",
+            1536,
+            1344
+          ],
+          [
+            "fiordland Normal",
+            1280,
+            1120
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 55,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "UNSUPPORTED_EXTENSION",
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "master": {
+        "id": "fiordland",
+        "kind": "master",
+        "bytes": 86804012,
+        "sha256": "1676aa7c8e24cb08c3b66f37d22a72d3ae6662f7eb6ce723664c12f40de3beac",
+        "faces": 1085670,
+        "bodyFaces": 844714,
+        "featherGroups": 120478,
+        "vertices": 966973,
+        "bodyVertices": 485061,
+        "maps": [
+          [
+            "fiordland Albedo",
+            9362,
+            8192
+          ],
+          [
+            "fiordland Roughness",
+            3072,
+            2688
+          ],
+          [
+            "fiordland Normal",
+            4681,
+            4096
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 55,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "downloaded": {
+        "id": "fiordland",
+        "kind": "download",
+        "bytes": 13807760,
+        "sha256": "c158d7e10796af0968b7d89f5a1c491f185892ef14797463a584bb09c98648d8",
+        "faces": 184326,
+        "bodyFaces": 85986,
+        "featherGroups": 49170,
+        "vertices": 266626,
+        "bodyVertices": 69946,
+        "maps": [
+          [
+            "fiordland Albedo",
+            2304,
+            2016
+          ],
+          [
+            "fiordland Roughness",
+            1536,
+            1344
+          ],
+          [
+            "fiordland Normal",
+            1280,
+            1120
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 55,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "motion": {
+        "id": "fiordland",
+        "invalid": 0,
+        "plumage": {
+          "featherGroups": 49170,
+          "movingFlipperGroups": [
+            2682,
+            2814
+          ],
+          "bodyGroups": 43674
+        },
+        "vertices": 69946,
+        "affected": [
+          63730,
+          3407,
+          3908
+        ],
+        "anchors": 9647,
+        "weightSumError": 0,
+        "heightMm": 549.961,
+        "heightErrorMm": 0.039,
+        "baseOffsetMm": 0,
+        "footDriftMm": 0,
+        "loopDriftMm": 0,
+        "wingTravelMm": [
+          147.614,
+          143.613
+        ],
+        "maxEdgeDeltaMm": 6.378,
+        "largeStretch": 0,
+        "edgesTested": 250228,
+        "spansMm": [
+          331.988,
+          387.601,
+          443.742,
+          494.245,
+          534.213,
+          534.213,
+          534.213,
+          443.742,
+          331.988
+        ],
+        "times": [
+          0,
+          0.2125,
+          0.425,
+          0.6375,
+          0.85,
+          1.075,
+          1.3,
+          1.725,
+          2.15
+        ],
+        "passed": true
+      },
+      "masterMotion": {
+        "id": "fiordland",
+        "invalid": 0,
+        "plumage": {
+          "featherGroups": 120478,
+          "movingFlipperGroups": [
+            6659,
+            6869
+          ],
+          "bodyGroups": 106950
+        },
+        "vertices": 485061,
+        "affected": [
+          432882,
+          30310,
+          31567
+        ],
+        "anchors": 60795,
+        "weightSumError": 0,
+        "heightMm": 550,
+        "heightErrorMm": 0,
+        "baseOffsetMm": 0,
+        "footDriftMm": 0,
+        "loopDriftMm": 0,
+        "wingTravelMm": [
+          147.708,
+          143.674
+        ],
+        "maxEdgeDeltaMm": 6.537,
+        "largeStretch": 0,
+        "edgesTested": 1971948,
+        "spansMm": [
+          332.139,
+          387.814,
+          443.889,
+          494.443,
+          534.412,
+          534.412,
+          534.412,
+          443.889,
+          332.139
+        ],
+        "times": [
+          0,
+          0.2125,
+          0.425,
+          0.6375,
+          0.85,
+          1.075,
+          1.3,
+          1.725,
+          2.15
+        ],
+        "passed": true
+      }
+    },
+    "snares": {
+      "views": {
+        "natural": {
+          "exactReimport": true,
+          "alphaIoU": 0.993362,
+          "meanRgbError": 7.94
+        },
+        "front": {
+          "exactReimport": true,
+          "alphaIoU": 0.993459,
+          "meanRgbError": 7.9
+        },
+        "side": {
+          "exactReimport": true,
+          "alphaIoU": 0.993335,
+          "meanRgbError": 6.23
+        },
+        "back": {
+          "exactReimport": true,
+          "alphaIoU": 0.993398,
+          "meanRgbError": 6.31
+        },
+        "far": {
+          "exactReimport": true,
+          "alphaIoU": 0.993371,
+          "meanRgbError": 6.33
+        },
+        "head": {
+          "exactReimport": true,
+          "alphaIoU": 0.991657,
+          "meanRgbError": 9.73
+        },
+        "above": {
+          "exactReimport": true,
+          "alphaIoU": 0.990809,
+          "meanRgbError": 7.16
+        },
+        "spread": {
+          "exactReimport": true,
+          "alphaIoU": 0.992036,
+          "meanRgbError": 7.95
+        }
+      },
+      "lowPower": {
+        "uniqueFrames": 36,
+        "minPaddingPx": 9,
+        "maxBoundDriftPx": 0
+      },
+      "web": {
+        "id": "snares",
+        "kind": "web",
+        "bytes": 7302256,
+        "sha256": "37c9c99d6d09c162a212f7d1e80752ad06510ca73de8907b076befb73fc2570a",
+        "faces": 175420,
+        "bodyFaces": 85988,
+        "featherGroups": 44716,
+        "vertices": 250754,
+        "bodyVertices": 71890,
+        "maps": [
+          [
+            "snares Albedo",
+            2304,
+            2304
+          ],
+          [
+            "snares Roughness",
+            1536,
+            1536
+          ],
+          [
+            "snares Normal",
+            1280,
+            1280
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 56,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "UNSUPPORTED_EXTENSION",
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "master": {
+        "id": "snares",
+        "kind": "master",
+        "bytes": 81991108,
+        "sha256": "730a6ab3ae730e5b1a0ca5a6bd1a596804cfc1f02690b323202fe23ff1c9ede7",
+        "faces": 1033470,
+        "bodyFaces": 818506,
+        "featherGroups": 107482,
+        "vertices": 903582,
+        "bodyVertices": 473654,
+        "maps": [
+          [
+            "snares Albedo",
+            8192,
+            8192
+          ],
+          [
+            "snares Roughness",
+            3072,
+            3072
+          ],
+          [
+            "snares Normal",
+            4096,
+            4096
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 56,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "downloaded": {
+        "id": "snares",
+        "kind": "download",
+        "bytes": 13636168,
+        "sha256": "8623bbf7b1fdb9ef874dacc23680a074d6dbf63fb3b9c108ba07821d3a4fa244",
+        "faces": 175420,
+        "bodyFaces": 85988,
+        "featherGroups": 44716,
+        "vertices": 250754,
+        "bodyVertices": 71890,
+        "maps": [
+          [
+            "snares Albedo",
+            2304,
+            2304
+          ],
+          [
+            "snares Roughness",
+            1536,
+            1536
+          ],
+          [
+            "snares Normal",
+            1280,
+            1280
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 56,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "motion": {
+        "id": "snares",
+        "invalid": 0,
+        "plumage": {
+          "featherGroups": 44716,
+          "movingFlipperGroups": [
+            1528,
+            1203
+          ],
+          "bodyGroups": 41985
+        },
+        "vertices": 71890,
+        "affected": [
+          71222,
+          954,
+          623
+        ],
+        "anchors": 14218,
+        "weightSumError": 0,
+        "heightMm": 559.808,
+        "heightErrorMm": 0.192,
+        "baseOffsetMm": 0.148,
+        "footDriftMm": 0,
+        "loopDriftMm": 0,
+        "wingTravelMm": [
+          142.232,
+          112.859
+        ],
+        "maxEdgeDeltaMm": 6.683,
+        "largeStretch": 0,
+        "edgesTested": 250926,
+        "spansMm": [
+          347.225,
+          401.838,
+          453.476,
+          497.621,
+          531.821,
+          531.821,
+          531.821,
+          453.476,
+          347.225
+        ],
+        "times": [
+          0,
+          0.2125,
+          0.425,
+          0.6375,
+          0.85,
+          1.075,
+          1.3,
+          1.725,
+          2.15
+        ],
+        "passed": true
+      },
+      "masterMotion": {
+        "id": "snares",
+        "invalid": 0,
+        "plumage": {
+          "featherGroups": 107482,
+          "movingFlipperGroups": [
+            3482,
+            2667
+          ],
+          "bodyGroups": 101333
+        },
+        "vertices": 473654,
+        "affected": [
+          466154,
+          9499,
+          7066
+        ],
+        "anchors": 94753,
+        "weightSumError": 0,
+        "heightMm": 560,
+        "heightErrorMm": 0,
+        "baseOffsetMm": 0,
+        "footDriftMm": 0,
+        "loopDriftMm": 0,
+        "wingTravelMm": [
+          142.348,
+          112.863
+        ],
+        "maxEdgeDeltaMm": 1.49,
+        "largeStretch": 0,
+        "edgesTested": 1908432,
+        "spansMm": [
+          347.489,
+          401.998,
+          453.489,
+          497.667,
+          531.895,
+          531.895,
+          531.895,
+          453.489,
+          347.489
+        ],
+        "times": [
+          0,
+          0.2125,
+          0.425,
+          0.6375,
+          0.85,
+          1.075,
+          1.3,
+          1.725,
+          2.15
+        ],
+        "passed": true
+      }
+    },
+    "erect-crested": {
+      "views": {
+        "natural": {
+          "exactReimport": true,
+          "alphaIoU": 0.987733,
+          "meanRgbError": 9.27
+        },
+        "front": {
+          "exactReimport": true,
+          "alphaIoU": 0.987749,
+          "meanRgbError": 9.25
+        },
+        "side": {
+          "exactReimport": true,
+          "alphaIoU": 0.988017,
+          "meanRgbError": 6.94
+        },
+        "back": {
+          "exactReimport": true,
+          "alphaIoU": 0.990516,
+          "meanRgbError": 6.81
+        },
+        "far": {
+          "exactReimport": true,
+          "alphaIoU": 0.988177,
+          "meanRgbError": 6.9
+        },
+        "head": {
+          "exactReimport": true,
+          "alphaIoU": 0.984025,
+          "meanRgbError": 8.66
+        },
+        "above": {
+          "exactReimport": true,
+          "alphaIoU": 0.987387,
+          "meanRgbError": 9.48
+        },
+        "spread": {
+          "exactReimport": true,
+          "alphaIoU": 0.986296,
+          "meanRgbError": 9.32
+        }
+      },
+      "lowPower": {
+        "uniqueFrames": 36,
+        "minPaddingPx": 14,
+        "maxBoundDriftPx": 0
+      },
+      "web": {
+        "id": "erect-crested",
+        "kind": "web",
+        "bytes": 6168080,
+        "sha256": "b0e1cdf1d888e70b429f9351269150a8d83ddd0d9e6fb70cfb9e3c62722d9a23",
+        "faces": 148132,
+        "bodyFaces": 85986,
+        "featherGroups": 31073,
+        "vertices": 192409,
+        "bodyVertices": 68117,
+        "maps": [
+          [
+            "erect-crested Albedo",
+            2304,
+            2304
+          ],
+          [
+            "erect-crested Roughness",
+            1536,
+            1536
+          ],
+          [
+            "erect-crested Normal",
+            1280,
+            1280
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 68,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "UNSUPPORTED_EXTENSION",
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "master": {
+        "id": "erect-crested",
+        "kind": "master",
+        "bytes": 74637896,
+        "sha256": "de4d68e7ad2b6beaf718a011df7eb2228492ded43abfa410d21b32473ebdf998",
+        "faces": 983252,
+        "bodyFaces": 827920,
+        "featherGroups": 77666,
+        "vertices": 783696,
+        "bodyVertices": 473032,
+        "maps": [
+          [
+            "erect-crested Albedo",
+            8192,
+            8192
+          ],
+          [
+            "erect-crested Roughness",
+            3072,
+            3072
+          ],
+          [
+            "erect-crested Normal",
+            4096,
+            4096
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 68,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "downloaded": {
+        "id": "erect-crested",
+        "kind": "download",
+        "bytes": 11126676,
+        "sha256": "3a07aa2e8b72beb5fd4fb8aa183f499f3a82f3246ab74693f4955061dc134d63",
+        "faces": 148132,
+        "bodyFaces": 85986,
+        "featherGroups": 31073,
+        "vertices": 192409,
+        "bodyVertices": 68117,
+        "maps": [
+          [
+            "erect-crested Albedo",
+            2304,
+            2304
+          ],
+          [
+            "erect-crested Roughness",
+            1536,
+            1536
+          ],
+          [
+            "erect-crested Normal",
+            1280,
+            1280
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 68,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "motion": {
+        "id": "erect-crested",
+        "invalid": 0,
+        "plumage": {
+          "featherGroups": 31073,
+          "movingFlipperGroups": [
+            1614,
+            1580
+          ],
+          "bodyGroups": 27879
+        },
+        "vertices": 68117,
+        "affected": [
+          66090,
+          2865,
+          2759
+        ],
+        "anchors": 11531,
+        "weightSumError": 0,
+        "heightMm": 679.957,
+        "heightErrorMm": 0.043,
+        "baseOffsetMm": 0.043,
+        "footDriftMm": 0,
+        "loopDriftMm": 0,
+        "wingTravelMm": [
+          138.79,
+          134.343
+        ],
+        "maxEdgeDeltaMm": 8.569,
+        "largeStretch": 0,
+        "edgesTested": 249882,
+        "spansMm": [
+          344.969,
+          399.002,
+          456.409,
+          507.363,
+          547.395,
+          547.395,
+          547.395,
+          456.409,
+          344.969
+        ],
+        "times": [
+          0,
+          0.2125,
+          0.425,
+          0.6375,
+          0.85,
+          1.075,
+          1.3,
+          1.725,
+          2.15
+        ],
+        "passed": true
+      },
+      "masterMotion": {
+        "id": "erect-crested",
+        "invalid": 0,
+        "plumage": {
+          "featherGroups": 77666,
+          "movingFlipperGroups": [
+            3826,
+            3633
+          ],
+          "bodyGroups": 70207
+        },
+        "vertices": 473032,
+        "affected": [
+          451498,
+          27227,
+          26863
+        ],
+        "anchors": 71687,
+        "weightSumError": 0,
+        "heightMm": 680,
+        "heightErrorMm": 0,
+        "baseOffsetMm": 0,
+        "footDriftMm": 0,
+        "loopDriftMm": 0,
+        "wingTravelMm": [
+          138.795,
+          134.428
+        ],
+        "maxEdgeDeltaMm": 2.814,
+        "largeStretch": 0,
+        "edgesTested": 1694468,
+        "spansMm": [
+          344.973,
+          399.124,
+          456.454,
+          507.35,
+          547.614,
+          547.614,
+          547.614,
+          456.454,
+          344.973
+        ],
+        "times": [
+          0,
+          0.2125,
+          0.425,
+          0.6375,
+          0.85,
+          1.075,
+          1.3,
+          1.725,
+          2.15
+        ],
+        "passed": true
+      }
+    },
+    "northern-rockhopper": {
+      "views": {
+        "natural": {
+          "exactReimport": true,
+          "alphaIoU": 0.984982,
+          "meanRgbError": 8.88
+        },
+        "front": {
+          "exactReimport": true,
+          "alphaIoU": 0.982628,
+          "meanRgbError": 9.12
+        },
+        "side": {
+          "exactReimport": true,
+          "alphaIoU": 0.988703,
+          "meanRgbError": 8.88
+        },
+        "back": {
+          "exactReimport": true,
+          "alphaIoU": 0.985131,
+          "meanRgbError": 7.73
+        },
+        "far": {
+          "exactReimport": true,
+          "alphaIoU": 0.989116,
+          "meanRgbError": 7.5
+        },
+        "head": {
+          "exactReimport": true,
+          "alphaIoU": 0.986096,
+          "meanRgbError": 9.75
+        },
+        "above": {
+          "exactReimport": true,
+          "alphaIoU": 0.983288,
+          "meanRgbError": 8.91
+        },
+        "spread": {
+          "exactReimport": true,
+          "alphaIoU": 0.981704,
+          "meanRgbError": 8.9
+        }
+      },
+      "lowPower": {
+        "uniqueFrames": 36,
+        "minPaddingPx": 9,
+        "maxBoundDriftPx": 0
+      },
+      "web": {
+        "id": "northern-rockhopper",
+        "kind": "web",
+        "bytes": 11450944,
+        "sha256": "194c97e650424f056827ed0b5e13967cf4e3abcbfba5be149d3f798a93453a35",
+        "faces": 271738,
+        "bodyFaces": 85982,
+        "featherGroups": 92878,
+        "vertices": 448996,
+        "bodyVertices": 77484,
+        "maps": [
+          [
+            "northern-rockhopper Albedo",
+            2304,
+            2304
+          ],
+          [
+            "northern-rockhopper Roughness",
+            1536,
+            1536
+          ],
+          [
+            "northern-rockhopper Normal",
+            1280,
+            1280
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 54,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "UNSUPPORTED_EXTENSION",
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "master": {
+        "id": "northern-rockhopper",
+        "kind": "master",
+        "bytes": 112723392,
+        "sha256": "8016e84fd7505235df2c9339c4808f481b4a0c6c29ddb2bca6f49eec565f9147",
+        "faces": 1284716,
+        "bodyFaces": 835492,
+        "featherGroups": 224612,
+        "vertices": 1394920,
+        "bodyVertices": 496472,
+        "maps": [
+          [
+            "northern-rockhopper Albedo",
+            8192,
+            8192
+          ],
+          [
+            "northern-rockhopper Roughness",
+            3072,
+            3072
+          ],
+          [
+            "northern-rockhopper Normal",
+            4096,
+            4096
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 54,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "downloaded": {
+        "id": "northern-rockhopper",
+        "kind": "download",
+        "bytes": 22282712,
+        "sha256": "5ff606292a0abb2666c656d3977bffc1face856d788a57989d4cc4a3c2eb9b0b",
+        "faces": 271738,
+        "bodyFaces": 85982,
+        "featherGroups": 92878,
+        "vertices": 448996,
+        "bodyVertices": 77484,
+        "maps": [
+          [
+            "northern-rockhopper Albedo",
+            2304,
+            2304
+          ],
+          [
+            "northern-rockhopper Roughness",
+            1536,
+            1536
+          ],
+          [
+            "northern-rockhopper Normal",
+            1280,
+            1280
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 54,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "motion": {
+        "id": "northern-rockhopper",
+        "invalid": 0,
+        "plumage": {
+          "featherGroups": 92878,
+          "movingFlipperGroups": [
+            1377,
+            3493
+          ],
+          "bodyGroups": 88008
+        },
+        "vertices": 77484,
+        "affected": [
+          75785,
+          1737,
+          1902
+        ],
+        "anchors": 4603,
+        "weightSumError": 0,
+        "heightMm": 539.575,
+        "heightErrorMm": 0.425,
+        "baseOffsetMm": 0,
+        "footDriftMm": 0,
+        "loopDriftMm": 0,
+        "wingTravelMm": [
+          132.977,
+          171.344
+        ],
+        "maxEdgeDeltaMm": 21.868,
+        "largeStretch": 0,
+        "edgesTested": 253536,
+        "spansMm": [
+          401.433,
+          456.391,
+          500.479,
+          531.299,
+          546.664,
+          546.664,
+          546.664,
+          500.479,
+          401.433
+        ],
+        "times": [
+          0,
+          0.2125,
+          0.425,
+          0.6375,
+          0.85,
+          1.075,
+          1.3,
+          1.725,
+          2.15
+        ],
+        "passed": true
+      },
+      "masterMotion": {
+        "id": "northern-rockhopper",
+        "invalid": 0,
+        "plumage": {
+          "featherGroups": 224612,
+          "movingFlipperGroups": [
+            3139,
+            8311
+          ],
+          "bodyGroups": 213162
+        },
+        "vertices": 496472,
+        "affected": [
+          482016,
+          11479,
+          17612
+        ],
+        "anchors": 26420,
+        "weightSumError": 0,
+        "heightMm": 540,
+        "heightErrorMm": 0,
+        "baseOffsetMm": 0,
+        "footDriftMm": 0,
+        "loopDriftMm": 0,
+        "wingTravelMm": [
+          133.002,
+          171.532
+        ],
+        "maxEdgeDeltaMm": 3.38,
+        "largeStretch": 0,
+        "edgesTested": 2212058,
+        "spansMm": [
+          401.431,
+          456.53,
+          500.549,
+          531.298,
+          546.797,
+          546.797,
+          546.797,
+          500.549,
+          401.431
+        ],
+        "times": [
+          0,
+          0.2125,
+          0.425,
+          0.6375,
+          0.85,
+          1.075,
+          1.3,
+          1.725,
+          2.15
+        ],
+        "passed": true
+      }
+    },
+    "southern-rockhopper": {
+      "views": {
+        "natural": {
+          "exactReimport": true,
+          "alphaIoU": 0.986191,
+          "meanRgbError": 9.2
+        },
+        "front": {
+          "exactReimport": true,
+          "alphaIoU": 0.986301,
+          "meanRgbError": 9.3
+        },
+        "side": {
+          "exactReimport": true,
+          "alphaIoU": 0.988642,
+          "meanRgbError": 8.96
+        },
+        "back": {
+          "exactReimport": true,
+          "alphaIoU": 0.987652,
+          "meanRgbError": 9.22
+        },
+        "far": {
+          "exactReimport": true,
+          "alphaIoU": 0.988947,
+          "meanRgbError": 8.88
+        },
+        "head": {
+          "exactReimport": true,
+          "alphaIoU": 0.988473,
+          "meanRgbError": 10.82
+        },
+        "above": {
+          "exactReimport": true,
+          "alphaIoU": 0.986554,
+          "meanRgbError": 10.03
+        },
+        "spread": {
+          "exactReimport": true,
+          "alphaIoU": 0.985447,
+          "meanRgbError": 8.88
+        }
+      },
+      "lowPower": {
+        "uniqueFrames": 36,
+        "minPaddingPx": 9,
+        "maxBoundDriftPx": 0
+      },
+      "web": {
+        "id": "southern-rockhopper",
+        "kind": "web",
+        "bytes": 9204800,
+        "sha256": "0e53447bab65f04520ce7a7b8565c4a55d659b09f1b3cc37bebf85818bea699e",
+        "faces": 213210,
+        "bodyFaces": 85978,
+        "featherGroups": 63616,
+        "vertices": 335370,
+        "bodyVertices": 80906,
+        "maps": [
+          [
+            "southern-rockhopper Albedo",
+            2304,
+            2304
+          ],
+          [
+            "southern-rockhopper Roughness",
+            1536,
+            1536
+          ],
+          [
+            "southern-rockhopper Normal",
+            1280,
+            1280
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 50,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "UNSUPPORTED_EXTENSION",
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "master": {
+        "id": "southern-rockhopper",
+        "kind": "master",
+        "bytes": 98630604,
+        "sha256": "76ff33494f4904c725f1ce532fb263b49e25e497fe015218effcec661db1d412",
+        "faces": 1157272,
+        "bodyFaces": 835870,
+        "featherGroups": 160701,
+        "vertices": 1152749,
+        "bodyVertices": 509945,
+        "maps": [
+          [
+            "southern-rockhopper Albedo",
+            8192,
+            8192
+          ],
+          [
+            "southern-rockhopper Roughness",
+            3072,
+            3072
+          ],
+          [
+            "southern-rockhopper Normal",
+            4096,
+            4096
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 50,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "downloaded": {
+        "id": "southern-rockhopper",
+        "kind": "download",
+        "bytes": 17416684,
+        "sha256": "19c3ac1f4096f8faf4557b33de195371ecfb0513d9695fda0ef4c7dced38634d",
+        "faces": 213210,
+        "bodyFaces": 85978,
+        "featherGroups": 63616,
+        "vertices": 335370,
+        "bodyVertices": 80906,
+        "maps": [
+          [
+            "southern-rockhopper Albedo",
+            2304,
+            2304
+          ],
+          [
+            "southern-rockhopper Roughness",
+            1536,
+            1536
+          ],
+          [
+            "southern-rockhopper Normal",
+            1280,
+            1280
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 50,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "motion": {
+        "id": "southern-rockhopper",
+        "invalid": 0,
+        "plumage": {
+          "featherGroups": 63616,
+          "movingFlipperGroups": [
+            3338,
+            2596
+          ],
+          "bodyGroups": 57682
+        },
+        "vertices": 80906,
+        "affected": [
+          79166,
+          1900,
+          2424
+        ],
+        "anchors": 2364,
+        "weightSumError": 0,
+        "heightMm": 499.971,
+        "heightErrorMm": 0.029,
+        "baseOffsetMm": 0.004,
+        "footDriftMm": 0,
+        "loopDriftMm": 0,
+        "wingTravelMm": [
+          184.923,
+          181.906
+        ],
+        "maxEdgeDeltaMm": 4.655,
+        "largeStretch": 0,
+        "edgesTested": 254686,
+        "spansMm": [
+          381.47,
+          448.308,
+          500.298,
+          531.458,
+          539.848,
+          539.848,
+          539.848,
+          500.298,
+          381.47
+        ],
+        "times": [
+          0,
+          0.2125,
+          0.425,
+          0.6375,
+          0.85,
+          1.075,
+          1.3,
+          1.725,
+          2.15
+        ],
+        "passed": true
+      },
+      "masterMotion": {
+        "id": "southern-rockhopper",
+        "invalid": 0,
+        "plumage": {
+          "featherGroups": 160701,
+          "movingFlipperGroups": [
+            7837,
+            6046
+          ],
+          "bodyGroups": 146818
+        },
+        "vertices": 509945,
+        "affected": [
+          489001,
+          19027,
+          21267
+        ],
+        "anchors": 22396,
+        "weightSumError": 0,
+        "heightMm": 500,
+        "heightErrorMm": 0,
+        "baseOffsetMm": 0,
+        "footDriftMm": 0,
+        "loopDriftMm": 0,
+        "wingTravelMm": [
+          184.93,
+          181.902
+        ],
+        "maxEdgeDeltaMm": 1.712,
+        "largeStretch": 0,
+        "edgesTested": 2155648,
+        "spansMm": [
+          381.56,
+          448.533,
+          500.434,
+          531.612,
+          539.99,
+          539.99,
+          539.99,
+          500.434,
+          381.56
+        ],
+        "times": [
+          0,
+          0.2125,
+          0.425,
+          0.6375,
+          0.85,
+          1.075,
+          1.3,
+          1.725,
+          2.15
+        ],
+        "passed": true
+      }
+    },
+    "eastern-rockhopper": {
+      "views": {
+        "natural": {
+          "exactReimport": true,
+          "alphaIoU": 0.986474,
+          "meanRgbError": 8.32
+        },
+        "front": {
+          "exactReimport": true,
+          "alphaIoU": 0.985085,
+          "meanRgbError": 8.35
+        },
+        "side": {
+          "exactReimport": true,
+          "alphaIoU": 0.990138,
+          "meanRgbError": 8.36
+        },
+        "back": {
+          "exactReimport": true,
+          "alphaIoU": 0.986832,
+          "meanRgbError": 7.38
+        },
+        "far": {
+          "exactReimport": true,
+          "alphaIoU": 0.990884,
+          "meanRgbError": 8.62
+        },
+        "head": {
+          "exactReimport": true,
+          "alphaIoU": 0.98738,
+          "meanRgbError": 8.87
+        },
+        "above": {
+          "exactReimport": true,
+          "alphaIoU": 0.986555,
+          "meanRgbError": 8.01
+        },
+        "spread": {
+          "exactReimport": true,
+          "alphaIoU": 0.983155,
+          "meanRgbError": 8.4
+        }
+      },
+      "lowPower": {
+        "uniqueFrames": 36,
+        "minPaddingPx": 9,
+        "maxBoundDriftPx": 0
+      },
+      "web": {
+        "id": "eastern-rockhopper",
+        "kind": "web",
+        "bytes": 8439004,
+        "sha256": "ee95a17b0f42e8132de7961a9503d9ce0efe92c882651d3fcc3a3f76f2811a2e",
+        "faces": 204846,
+        "bodyFaces": 85978,
+        "featherGroups": 59434,
+        "vertices": 311239,
+        "bodyVertices": 73503,
+        "maps": [
+          [
+            "eastern-rockhopper Albedo",
+            2304,
+            2304
+          ],
+          [
+            "eastern-rockhopper Roughness",
+            1536,
+            1536
+          ],
+          [
+            "eastern-rockhopper Normal",
+            1280,
+            1280
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 50,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "UNSUPPORTED_EXTENSION",
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "master": {
+        "id": "eastern-rockhopper",
+        "kind": "master",
+        "bytes": 91611960,
+        "sha256": "42873244f4efa3bc8e3665663d40957c06ce26cf3e728da06475c9630f3cd550",
+        "faces": 1131208,
+        "bodyFaces": 834858,
+        "featherGroups": 148175,
+        "vertices": 1081552,
+        "bodyVertices": 488852,
+        "maps": [
+          [
+            "eastern-rockhopper Albedo",
+            8192,
+            8192
+          ],
+          [
+            "eastern-rockhopper Roughness",
+            3072,
+            3072
+          ],
+          [
+            "eastern-rockhopper Normal",
+            4096,
+            4096
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 50,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "downloaded": {
+        "id": "eastern-rockhopper",
+        "kind": "download",
+        "bytes": 16127156,
+        "sha256": "298a80515c9fa68696272931a13ee689288ad64e01cfda0ab91f475fe8e115c7",
+        "faces": 204846,
+        "bodyFaces": 85978,
+        "featherGroups": 59434,
+        "vertices": 311239,
+        "bodyVertices": 73503,
+        "maps": [
+          [
+            "eastern-rockhopper Albedo",
+            2304,
+            2304
+          ],
+          [
+            "eastern-rockhopper Roughness",
+            1536,
+            1536
+          ],
+          [
+            "eastern-rockhopper Normal",
+            1280,
+            1280
+          ],
+          [
+            "Vanes",
+            512,
+            448
+          ]
+        ],
+        "joints": 3,
+        "referenceCm": 50,
+        "errors": 0,
+        "warnings": 0,
+        "information": [
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "motion": {
+        "id": "eastern-rockhopper",
+        "invalid": 0,
+        "plumage": {
+          "featherGroups": 59434,
+          "movingFlipperGroups": [
+            1511,
+            1284
+          ],
+          "bodyGroups": 56639
+        },
+        "vertices": 73503,
+        "affected": [
+          72898,
+          702,
+          597
+        ],
+        "anchors": 1714,
+        "weightSumError": 0,
+        "heightMm": 499.81,
+        "heightErrorMm": 0.19,
+        "baseOffsetMm": 0.194,
+        "footDriftMm": 0,
+        "loopDriftMm": 0,
+        "wingTravelMm": [
+          68.994,
+          98.114
+        ],
+        "maxEdgeDeltaMm": 2.029,
+        "largeStretch": 0,
+        "edgesTested": 254066,
+        "spansMm": [
+          369.215,
+          400.138,
+          428.297,
+          451.827,
+          470.247,
+          470.247,
+          470.247,
+          428.297,
+          369.215
+        ],
+        "times": [
+          0,
+          0.2125,
+          0.425,
+          0.6375,
+          0.85,
+          1.075,
+          1.3,
+          1.725,
+          2.15
+        ],
+        "passed": true
+      },
+      "masterMotion": {
+        "id": "eastern-rockhopper",
+        "invalid": 0,
+        "plumage": {
+          "featherGroups": 148175,
+          "movingFlipperGroups": [
+            3580,
+            2891
+          ],
+          "bodyGroups": 141704
+        },
+        "vertices": 488852,
+        "affected": [
+          480781,
+          8897,
+          6625
+        ],
+        "anchors": 12682,
+        "weightSumError": 0,
+        "heightMm": 500,
+        "heightErrorMm": 0,
+        "baseOffsetMm": 0,
+        "footDriftMm": 0,
+        "loopDriftMm": 0,
+        "wingTravelMm": [
+          69.115,
+          98.135
+        ],
+        "maxEdgeDeltaMm": 0.936,
+        "largeStretch": 0,
+        "edgesTested": 2044918,
+        "spansMm": [
+          369.243,
+          400.25,
+          428.386,
+          452.094,
+          470.481,
+          470.481,
+          470.481,
+          428.386,
+          369.243
+        ],
+        "times": [
+          0,
+          0.2125,
+          0.425,
+          0.6375,
+          0.85,
+          1.075,
+          1.3,
+          1.725,
+          2.15
+        ],
+        "passed": true
+      }
+    }
+  }
+}
